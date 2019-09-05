@@ -12,8 +12,8 @@ These three ideas dictate our approach: We work primarily on the bottom level, b
 
 By converting all our differentials to matrices, using equivariant bases throughout, we can avoid any symbolic computations and instead work purely with linear algebra. From a computing standpoint, the advantage of linear algebra is the very wide industry support, ranging from scientific calculations to machine learning to video-game graphics. This means that the fundamental algorithms are
 
-- Trusted
-- Accurate
+- Versatile
+- Trusted and accurate
 - Highly optimized
 
 
