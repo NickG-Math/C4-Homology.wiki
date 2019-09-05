@@ -101,7 +101,7 @@ Writes the ```rankStandard, ChainsStandard``` variables in the C4_Standard_Chain
 
 #### ```write_C4_Change_Basis```
 
-Writes the ```ChangeBasis``` variable in the C4_Change_Basis.mat file. This is a lookup table of the change of basis matrices produced by ```boxchangebasis```. It also writes the variables ```longprimelist``` , ```linearToMatrix```, ```primeToLinear``` that are used for the hashing function in the lookup table (see [Link-Hashing] for more details).
+Writes the ```ChangeBasis``` variable in the C4_Change_Basis.mat file. This is a lookup table of the change of basis matrices produced by ```boxchangebasis```. It also writes the variables ```longprimelist``` , ```linearToMatrix```, ```primeToLinear``` that are used for the hashing function in the lookup table (see [Link-Hashing](#Hashing) for more details).
 
 #### ```matrixToLinear```
 
