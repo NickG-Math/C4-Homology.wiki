@@ -9,15 +9,14 @@ Please read the following in this order
 
 ### [Function Descriptions](Function-Descriptions)	
 
+### [Hashing](Hashing)
+
 ### [Future Improvements](Future-Improvements)	
 
-# More advanced topics
+# Optional topics
 
 ### [Data Types](Data-Types)
 
 ### [Parallel Processing](Parallel-Processing)
-
-### [Hashing](Hashing)
-
 
 
