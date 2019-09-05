@@ -110,4 +110,8 @@ Takes an array and hashes it to a positive integer. This is used as index of the
 
 #### ```write_Data```
 
-Writes 
+Runs all the three write functions above.
+
+#### ```load_Data``` 
+
+Loads all the written variables into a single ```Data``` structure. This is used as an input for pretty much all our functions other than the general purpose algorithms.
