@@ -1,3 +1,5 @@
+We give brief description of what every function in the repository does.
+
 ## Folder: General
 
 ### General purpose algorithms
