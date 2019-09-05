@@ -18,9 +18,11 @@ This contains functions that test the output of the C4 specific algorithms again
 
 
 
-## The Functions in the General folder
+## A brief overview of the functions in each folder:
 
-#### Smith
+## General:
+
+#### ``` Smithoptional ```
 
 ## The dependencies of our functions
 
