@@ -10,7 +10,12 @@ There are three fundamental ideas that make our code work:
 
 These three ideas dictate our approach: We work primarily on the bottom level, before transferring to get the higher ones. Homology is computed in each level separately and transfers/restrictions/Weyl group actions for the homology Mackey functors are induced by the same operations on the chains. But the chains are always free, so we can also algorithmically compute these operations.
 
-By converting all our differentials to matrices, using equivariant bases throughout, we can avoid any symbolic computations and instead work purely with linear algebra. From a computing standpoint, the advantage of linear algebra is extremely wide industry support (from scientific calculations to machine learning to video-game graphics) and highly optimized algorithms.
+By converting all our differentials to matrices, using equivariant bases throughout, we can avoid any symbolic computations and instead work purely with linear algebra. From a computing standpoint, the advantage of linear algebra is the very wide industry support, ranging from scientific calculations to machine learning to video-game graphics. This means that the fundamental algorithms are
+
+- Trusted
+- Accurate
+- Highly optimized
+
 
 ## To MATLAB or not to MATLAB
 
