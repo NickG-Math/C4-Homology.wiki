@@ -11,11 +11,11 @@ This homepage contains a more detailed overview of the project that will be usef
 
 # More advanced topics
 
-## [Data Types](Data-Types)
+### [Data Types](Data-Types)
 
-## [Parallel Processing](Parallel-Processing)
+### [Parallel Processing](Parallel-Processing)
 
-## [Hashing] (Hashing)
+### [Hashing](Hashing)
 
 
 
