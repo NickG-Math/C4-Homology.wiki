@@ -16,6 +16,7 @@ By converting all our differentials to matrices, using equivariant bases through
 - Trusted and accurate
 - Highly optimized
 
+The holy trinity!
 
 ## To MATLAB or not to MATLAB
 
