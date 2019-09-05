@@ -6,7 +6,7 @@ Please read the following in this order
 
 # Getting started
 
-### [Conventions](Conventions)
+### [From Math to Code](From Math to Code)
 
 ### [Organization](Organization)	 
 
