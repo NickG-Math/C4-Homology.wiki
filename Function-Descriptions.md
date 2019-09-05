@@ -1,4 +1,6 @@
-## General purpose algorithms
+## Folder: General
+
+### General purpose algorithms
 
 #### ``` Smithoptimal ``` 
 
@@ -59,3 +61,18 @@ Produces change of bases matrices from the left and right convenient bases to th
 #### ```changeofbasis```
 
 Given two bases, one of which is a permutation of the other, produces the change of basis matrix. Very simple code.
+
+
+
+
+## Folder: C4 Specific
+
+#### ``` C4Standard ``` Produces the standard chains for an (n,m) sphere where n,m have the same signs, based on the usual equivariant decomposition.
+
+#### ``` C4allChains``` Produces the chains for any representation sphere. If n,m have the same signs it just calls ```C4Standard``` and otherwise it uses ```Box``` to box the chains given by ```C4Standard```
+
+#### ``` C4kreindex``` Reindexes the homology index k so that it is always between 0 and abs(n)+2*abs(m). Due to our indexing of chains always starting at 1, this is necessary so as to have the same index k no matter the sign of n,m. 
+
+#### ``` C4Mackey``` Computes the k homology of the (n,m) sphere as a Mackey functor.
+
+#### ```C4mult``` Multiplies two generators given as [k,n,m] and [k',n',m'] and returns the result as a linear combination of the generators in [k+k',n+n',m+m']
