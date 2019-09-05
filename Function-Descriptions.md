@@ -69,7 +69,7 @@ Given two bases, one of which is a permutation of the other, produces the change
 
 #### ``` C4Standard ``` 
 
-Produces the standard chains for an (n,m) sphere where n,m have the same signs, based on the usual equivariant decomposition.
+Produces the standard chains (and their ranks) for an (n,m) sphere where n,m have the same signs, based on the usual equivariant decomposition.
 
 #### ``` C4allChains``` 
 
@@ -86,3 +86,14 @@ Computes the k homology of the (n,m) sphere as a Mackey functor.
 #### ```C4mult``` 
 
 Multiplies two generators given as [k,n,m] and [k',n',m'] and returns the result as a linear combination of the generators in [k+k',n+n',m+m']
+
+
+## Folder: Data
+
+#### ```write_C4_Mackey_List``` 
+
+Writes the ```C4MackeyList``` variable in the C4_Mackey_List.m file. This list provides our notation of a Mackey functor given its three levels, transfers, restrictions and Weyl group actions.
+
+#### ```write_C4_Standard_Chains```
+
+Writes the ```rankStandard, ChainsStandard``` variable in the C4MackeyList.m file. This list provides our notation of a Mackey functor given its three levels, transfers, restrictions and Weyl group actions.
