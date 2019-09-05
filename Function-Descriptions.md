@@ -69,11 +69,11 @@ Given two bases, one of which is a permutation of the other, produces the change
 
 #### ``` C4Standard ``` 
 
-Produces the standard chains (and their ranks) for an (n,m) sphere where n,m have the same signs, based on the usual equivariant decomposition.
+Produces the bottom level of the standard chains (and their ranks) for an (n,m) sphere where n,m have the same signs, based on the usual equivariant decomposition.
 
 #### ``` C4allChains``` 
 
-Produces the chains for any representation sphere. If n,m have the same signs it just calls ```C4Standard``` and otherwise it uses ```Box``` to box the chains given by ```C4Standard```
+Produces the chains for any representation sphere. If n,m have the same signs it just calls ```C4Standard``` and otherwise it uses ```Box``` to box the chains given by ```C4Standard```. After that it transfers using ```transferdifferential``` to all higher levels.
 
 #### ``` C4kreindex``` 
 
@@ -81,7 +81,7 @@ Reindexes the homology index k so that it is always between 0 and abs(n)+2*abs(m
 
 #### ``` C4Mackey``` 
 
-Computes the k homology of the (n,m) sphere as a Mackey functor.
+Computes the k homology of the (n,m) sphere as a Mackey functor. It runs ```Homology``` on the answer given by ```C4allChains```, and then runs ```transfergenerator```, ```restrict``` and ```action``` on the generators to get their transfers, restrictions and Weyl group actions as new elements; finally it uses ```Homologyelement``` to write said elements in terms of the generators.
 
 #### ```C4mult``` 
 
@@ -96,4 +96,4 @@ Writes the ```C4MackeyList``` variable in the C4_Mackey_List.m file. This list p
 
 #### ```write_C4_Standard_Chains```
 
-Writes the ```rankStandard, ChainsStandard``` variable in the C4MackeyList.m file. This list provides our notation of a Mackey functor given its three levels, transfers, restrictions and Weyl group actions.
+Writes the ```rankStandard, ChainsStandard``` variables in the C4MackeyList.m file. This is just the output of ```C4standard``` and is used for quick reference, instead of precomputing everytime.
