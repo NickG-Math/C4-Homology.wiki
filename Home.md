@@ -1,9 +1,9 @@
-Welcome to the C4-Homology wiki! This Home page contains everything you should know before contributing (or checking the source code). For more details, check the sidebar.
+Welcome to the C4-Homology wiki! This homepage contains a broad overview of the project that will be useful if you want to inspect the source code or contribute (and I want to emphasize that everyone is highly encouraged to commit). For more details, check the sidebar.
 
 ## The repository is split into 4 folders as follows:
 
 ### General: 
-This folder contains general purpose functions such us the Smith Normal Form, the homology of a complex and the box product of equivariant chains. It also contains transfer and restriction functions that work with power 2 cyclic groups that can be easily modified to work with power p cyclic groups for p a prime number. Eventually we expect them to get general enough to include all cyclic groups.
+This folder contains general purpose functions such us the Smith Normal Form, the homology of a complex and the box product of equivariant chains. It also contains transfer and restriction functions that work with power 2 cyclic groups that can be easily modified to work with prime power cyclic groups. Eventually we expect them to get general enough to include all cyclic groups.
 
 ### C4 Specific: 
 This contains the algorithms that (together with the general purpose ones) compute the C4 homology of a point. They can serve as a template for the more general C2^n case but more changes would be needed.
