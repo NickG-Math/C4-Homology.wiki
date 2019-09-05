@@ -2,11 +2,11 @@
 
 ### Current Implementation: 
 
-Currently with very few exceptions all our variables are doubles i.e. 64-bit floating points. This might be suprising since all matrices have integer entries so it would initially seem that int64 types are a better alternative, both for accuracy and speed. But there's a critical problem with using integers instead of floating points:
+Currently with very few exceptions all our variables are doubles i.e. 64-bit floating points. This might be suprising since all matrices have integer entries so it would initially seem that int64 types are a better alternative, both for accuracy and speed. But there's a fundamental problem with using integers instead of floating points:
 
-1. MATLAB does not natively support multiplication of integer matrices. This not a limitation of MATLAB perse, but rather of the library used to perform these computations, the Intel MKL (Math Kernel Library). This closed source library includes highly optimized and multithreaded algorithms for basic operations on matrices of floating points and is widely used for industrial and scientific purposes. Integer matrices and exact linear algebra are not nearly that prevalent hence the MKL has not been updated to support operations on them.
+- MATLAB does not natively support multiplication of integer matrices. This not a limitation of MATLAB perse, but rather of the library used to perform these computations, the Intel MKL (Math Kernel Library). This closed source library includes highly optimized and multithreaded algorithms for basic operations on matrices of floating points and is widely used for industrial and scientific purposes. Integer matrices and exact linear algebra are not nearly that prevalent hence the MKL has not been updated to support operations on them.
 
-2. While we could easily write our own high level algorithms for operations on integer matrices, they would be dreadfully slow, many orders of magnitude slower than the low level MKL ones.
+- While we could easily write our own high level algorithms for operations on integer matrices, they would be dreadfully slow, many orders of magnitude slower than the low level MKL ones.
 
 ### Possible future implementation:
 
