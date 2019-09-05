@@ -6,7 +6,7 @@ Please read the following in this order
 
 # Getting started
 
-### [From Math to Code](From Math to Code)
+### [From Math to Code](From-Math-to-Code)
 
 ### [Organization](Organization)	 
 
