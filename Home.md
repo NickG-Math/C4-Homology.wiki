@@ -1,13 +1,12 @@
-Welcome to the C4-Homology wiki!
-
+Welcome to the C4-Homology wiki! This Home page contains everything you should know before contributing (or checking the source code). For more details, check the sidebar.
 
 ##The repository is split into 4 folders
 
 ### General: 
-This contains general purpose functions such us the Smith Normal Form, the homology of a complex and the box product of equivariant chains. It also contains transfer and restriction functions that work with C_{2^n} that can be easily modified to work with  C_{p^n} for p a prime number. Eventually we expect them to get general enough to include all cyclic groups, but for now it's just C_{2^n}.
+This contains general purpose functions such us the Smith Normal Form, the homology of a complex and the box product of equivariant chains. It also contains transfer and restriction functions that work with power 2 cyclic groups that can be easily modified to work with power p cyclic groups for p a prime number. Eventually we expect them to get general enough to include all cyclic groups.
 
 ### C4 Specific: 
-This contains the algorithms that (together with the general purpose ones) compute the C_4 homology of a point. They can serve as a template for the C_{2^n} case but more changes would be needed.
+This contains the algorithms that (together with the general purpose ones) compute the C4 homology of a point. They can serve as a template for the more general C2^n case but more changes would be needed.
 
 ### C4 Data: 
 When using the functions in General or C4 specific, there are a few calculations that are constantly repeated. This folder contains functions that can perform these calculations once and save the results in .m files. These results are then loaded into a single variable ```Data``` of type struct. This is input for many of the functions in the other two folders. ```Data``` also includes variables that are fixed, such as a Mackey functor list that includes the names of the Mackey functors corresponding to their Lewis diagrams. 
