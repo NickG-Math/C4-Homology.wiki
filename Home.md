@@ -5,9 +5,9 @@ This homepage contains a more detailed overview of the project that will be usef
 # Overview
 ### [Organization](Organization)	 
 
-### [FunctionDescriptions](Function Descriptions)	
+ [Function Descriptions](Function Descriptions)	
 
-### [Future Improvements](Future Improvements)	
+[Future Improvements](Future Improvements)	
 
 # More advanced topics
 
