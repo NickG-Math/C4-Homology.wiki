@@ -34,11 +34,11 @@ The first two functions transfer/restrict a homology generator one level higher/
 
 #### The rank of a free Mackey functor
 
-##### The math: Before we start explaining the last few functions, we need to define the rank of a free Mackey functor. Any such functor is the sum of Z[C4]'s, Z[C2]'s and Z's; the rank is then an array of 4's, 2's and 1's that correspond to how many Z[C4]'s, Z[C2]'s and Z's we have. Example: Z[C4]+Z[C2]+Z[C4]+Z has rank [4,2,4,1]. This rank is necessary to transfer differentials of box products correctly.
+Any level of a free Mackey functor is the sum of Z[C4]'s, Z[C2]'s and Z's; the rank is then an array of 4's, 2's and 1's that correspond to how many Z[C4]'s, Z[C2]'s and Z's we have. Example: Z[C4]+Z[C2]+Z[C4]+Z has rank [4,2,4,1]. This rank is necessary to transfer differentials of box products correctly.
 
 #### ```ranktransfer ```, ```rankmult```
 
-The first transfers the rank of a free Mackey functor one level higher, while the second computes the rank of the box product of two free Mackey functors.
+The first transfers the rank one level higher, while the second computes the rank of the box product of two free Mackey functors given their ranks.
 
 #### ```Box```
 
