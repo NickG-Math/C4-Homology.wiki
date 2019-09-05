@@ -92,8 +92,17 @@ Multiplies two generators given as [k,n,m] and [k',n',m'] and returns the result
 
 #### ```write_C4_Mackey_List``` 
 
-Writes the ```C4MackeyList``` variable in the C4_Mackey_List.m file. This list provides our notation of a Mackey functor given its three levels, transfers, restrictions and Weyl group actions.
+Writes the ```C4MackeyList``` variable in the C4_Mackey_List.mat file. This list provides our notation of a Mackey functor given its three levels, transfers, restrictions and Weyl group actions.
 
 #### ```write_C4_Standard_Chains```
 
-Writes the ```rankStandard, ChainsStandard``` variables in the C4MackeyList.m file. This is just the output of ```C4standard``` and is used for quick reference, instead of precomputing everytime.
+Writes the ```rankStandard, ChainsStandard``` variables in the C4_Standard_Chains.mat file. This is just the output of ```C4standard``` and is used for quick reference, instead of precomputing everytime.
+
+
+#### ```write_C4_Change_Basis```
+
+Writes the ```ChangeBasis``` variable in the C4_Change_Basis.mat file. This is a lookup table of the change of basis matrices produced by ```boxchangebasis```. 
+
+#### ```matrixToLinear```
+
+Takes an array and hashes it to a positive integer. This is used as index of the ```ChangeBasis``` variable above. See (Hashing) for more details. 
