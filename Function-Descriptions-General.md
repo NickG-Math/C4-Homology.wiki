@@ -48,9 +48,10 @@ Computes the box product of chains of free Mackey functors. It uses ```boxchange
 
 Assembles the left and right differentials of the box product to the total differential. Recall that the differential of the box product is d(x\otimes y)=dx\otimes y+(-1)^{|x|}x\otimes dy and we define the left and right differentials to be the first and second summands respectively.
 
-#### The three bases: If we have bases for modules A,B then the tensor product can be canonically given two different bases, that we call left and right convenient bases. But if A,B are the bottom levels of free Mackey functors then they have equivariant bases and so does the tensor product. It's imperative that we use these equivariant bases to transfer our differentials, and we refer to them as canonical. Now the left differential can easily be written in the left convenient basis (hence the name) while the right diff. is best written in the right convenient basis. 
+#### The three bases
 
+If we have bases for modules A,B then the tensor product can be canonically given two different bases, that we call left and right convenient bases. But if A,B are the bottom levels of free Mackey functors then they have equivariant bases and so does the tensor product. It's imperative that we use these equivariant bases to transfer our differentials, and we refer to them as canonical. The usage of the left and right convenient bases is that the left and right differential can most easily written in terms of them respectively (hence the designation as convenient).
 
 #### ```boxchangebasis```
 
-#### The function: ```boxchangebasis``` produces change of bases matrices from these bases to the canonical one.
+Produces change of bases matrices from the left and right convenient bases to the canonical one, given the ranks of the Mackey functors being tensored.
