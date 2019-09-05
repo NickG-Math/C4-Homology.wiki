@@ -54,4 +54,8 @@ If we have bases for modules A,B then the tensor product can be canonically give
 
 #### ```boxchangebasis```
 
-Produces change of bases matrices from the left and right convenient bases to the canonical one, given the ranks of the Mackey functors being tensored.
+Produces change of bases matrices from the left and right convenient bases to the canonical one, given the ranks of the Mackey functors being tensored. To do that it uses the ```changeofbasis``` function.
+
+#### ```changeofbasis```
+
+Given two bases, one of which is a permutation of the other, produces the change of basis matrix. Very simple code.
