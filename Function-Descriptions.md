@@ -1,27 +1,4 @@
-
-
-
-
-
-
-
-## The repository is split into 4 folders as follows:
-
-### General: 
-This folder contains general purpose functions such us the Smith Normal Form, the homology of a complex and the box product of equivariant chains. It also contains transfer and restriction functions that work with power 2 cyclic groups that can be easily modified to work with prime power cyclic groups. Eventually we expect them to get general enough to include all cyclic groups.
-
-### C4 Specific: 
-This contains the algorithms that (together with the general purpose ones) compute the C4 homology of a point. They can serve as a template for the more general C2^n case but more changes would be needed.
-
-### C4 Data: 
-When using the functions in General or C4 specific, there are a few calculations that are constantly repeated. This folder contains functions that can perform these calculations once and save the results in .m files. These results are then loaded into a single variable ```Data``` of type struct. This is input for many of the functions in the other two folders. ```Data``` also includes variables that are fixed, such as a Mackey functor list that includes the names of the Mackey functors corresponding to their Lewis diagrams. 
-
-### Test C4:
-This contains functions that test the output of the C4 specific algorithms against the results in our paper. They can be used to either test those results (if one trusts the algorithms), or the algorithms (if one trusts the math). Ultimately, the best use of it is regression testing: If a change is made in the core algorithms, it's best to run these tests to make sure it's not a regression.
-
-
-
-## A brief overview of the functions in General:
+## A brief overview of the functions in the General folder:
 
 ### General purpose algorithms
 
