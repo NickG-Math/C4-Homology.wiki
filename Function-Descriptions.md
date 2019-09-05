@@ -48,4 +48,4 @@ Computes the box product of chains of free Mackey functors. It uses ```boxchange
 
 ###```matrixmixer```
 
-Assembles the left and right differentials of the box product to the total differential. Recall that <img src="http://latex.codecogs.com/svg.latex?d(x \otimes y)=dx \otimes y+(-1)^{|x|}x \otimes y" border="0"/>
+Assembles the left and right differentials of the box product to the total differential. Recall that Assembles the left and right differentials of the box product to the total differential. Recall that     <MATH>&d(x\otimes y)=dx\otimes y+(-1) x\otimes d(y)</MATH>
