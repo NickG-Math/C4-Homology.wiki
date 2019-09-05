@@ -1,3 +1,0 @@
-## Indexing for chain complexes
-
-We store our chain complexes in ```cell``` types. Cells are arrays that can store arbitrary data, including matrices or other cells. However they must always be indexed on *positive* integers. That means that we usually have to reindex from the math indexing to the MATLAB indexing. For example, the first differential in a chain complex is d_0; this would be stored in D{1}. If our chain complex is not just indexed on nonnegative integers, we have to do more indexing changes.
