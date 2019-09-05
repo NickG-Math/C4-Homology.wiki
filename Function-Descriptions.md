@@ -34,13 +34,18 @@ Transfers the differential between free Mackey functors from the bottom level to
 
 The first two functions transfer/restrict a homology generator one level higher/lower respectively. The third computes the Weyl group action on a generator. The fourth takes an element that we know is Res(a) and returns a (the restriction is injective on free Mackey functors). The first three are vectorized and optimized unlike the fourth (which is called so rarely that it doesn't matter).
 
-### More advanced algorithms that involve the box product of Mackey functors
-
 #### The rank of a free Mackey functor
 
 Before we start explaining the last few functions, we need to define the rank of a free Mackey functor. Any such functor is the sum of Z[C4]'s, Z[C2]'s and Z's; the rank is then an array of 4's, 2's and 1's that correspond to how many Z[C4]'s, Z[C2]'s and Z's we have. Example: Z[C4]+Z[C2]+Z[C4]+Z has rank [4,2,4,1]. This rank is necessary to transfer differentials of box products correctly.
 
 #### ```ranktransfer ```, ```rankmult```
 
-The first transfers the rank of a free Mackey functor one level higher, while the second computes the rank of the box product of free Mackey functors.
+The first transfers the rank of a free Mackey functor one level higher, while the second computes the rank of the box product of two free Mackey functors.
 
+#### ```Box```
+
+Computes the box product of chains of free Mackey functors. It uses ```boxchangebasis``` and ```matrixmixer``` to achieve that.
+
+###```matrixmixer```
+
+Assembles the left and right differentials of the box product to the total differential. Recall that <img src="http://latex.codecogs.com/svg.latex?d(x\otimes y)=dx\otimes y+(-1)^{|x|}x\otimes y" border="0"/>
