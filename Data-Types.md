@@ -1,4 +1,4 @@
-##Doubles vs ints
+## Doubles vs ints
 
 ### Current Implementation: 
 
@@ -12,7 +12,7 @@ Currently with very few exceptions all our variables are doubles i.e. 64-bit flo
 
 Perhaps in the future if we port the project to C++ we can use optimized libraries like Eigen and integer matrices for better accuracy and without a huge performance penalty. 
 
-##Singles vs Doubles
+##  Singles vs Doubles
 
 The matrices involved in our computations can have arbitrarily large entries in absolute value. Still, the maximum value of these matrices increases very slow with n,m; in the range 0-50 the maximum value was 256. So it would seem that we could instead use singles (32-bit floating points) instead of doubles; this would increase performance and for the reason above should not reduce accuracy. There are two reasons why we haven't done that:
 
@@ -20,4 +20,21 @@ The matrices involved in our computations can have arbitrarily large entries in 
 
 2. It's expected that when moving to C8 and beyond these maximum values are also increased. Therefore doubles might eventually be needed for accuracy, so we are essentially future-proofing.
 
-3. Some of our general functions, like Smithoptional, very much need the extra precision when handling *random* matrices. While the matrices used by the C4 algorithms are very far from random, we didn't want to compromise on the generality of our general functions
+3. Some of our general functions, like ``` Smithoptional ```, very much need the extra precision when handling *random* matrices. While the matrices used by the C4 algorithms are very far from random, we didn't want to compromise on the generality of our general functions
+
+## Sparse vs dense
+
+MATLAB supports sparse types, i.e. matrices where only the nonzero entries are recorded. This saves significantly on memory if our matrices have many zero entries, and potentially on some computations. We use them only for our lookup table table to save on memory (since by design of our hashing function it's extremely sparse for its size) but not for any calculations. Indeed, after timing them, ```Smithoptionalhedge``` is significantly slower with sparse matrices (and that's with using the matrices that come up in our calculations which can be 95% sparse). There are still two things I haven't tried:
+
+1. Optimize the algorithms for sparse types.
+2. Use sparse matrices after the Smith normal form function. 
+
+## Cells vs matrices of strings
+
+In MATLAB, matrices can only hold numeric types (eg double, int, logical) and character types (character, string) but not say, other matrices. But we need arrays of matrices for things like chain complexes, and there are two ways to achieve it:
+
+1. The "official" way is to use cells. Cell arrays can hold arbitrary data types, but operations on them (such as searching, reshaping etc.) are unfortunately slower than numeric/character arrays. They also can't be vectorized for speed improvements.
+
+2. The "hack" way is to convert our matrices to strings using the MATLAB function ```num2str```, store them in string arrays and convert them back to matrices using ```str2num```. These two conversions would incur performance penalties, potentially nullifying any speed increases from using matrices over cells.
+
+Ultimately, we have chosen to go with option 1 as that's the way MATLAB intends cells to be used. It's also more elegant.
