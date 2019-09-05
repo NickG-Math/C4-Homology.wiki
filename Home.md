@@ -15,3 +15,13 @@ When using the functions in General or C4 specific, there are a few calculations
 
 ### Test C4:
 This contains functions that test the output of the C4 specific algorithms against the results in our paper. They can be used to either test those results (if one trusts the algorithms), or the algorithms (if one trusts the math). Ultimately, the best use of it is regression testing: If a change is made in the core algorithms, it's best to run these tests to make sure it's not a regression.
+
+
+
+## The Functions in the General folder
+
+#### Smith
+
+## The dependencies of our functions
+
+We explain the dependency tree of our functions, i.e. which functions call other functions
