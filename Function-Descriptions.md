@@ -114,4 +114,8 @@ Runs all the three write functions above.
 
 #### ```load_Data``` 
 
-Loads all the written variables into a single ```Data``` structure. This is used as an input for pretty much all our functions other than the general purpose algorithms.
+Loads all the written variables into a single ```Data``` variable. This is used as an input for pretty much all our functions other than the general purpose algorithms.
+
+## Folder Test C4
+
+Should be self evident if you made it this far; see the readme file for more details.
