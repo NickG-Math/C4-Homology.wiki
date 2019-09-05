@@ -5,6 +5,9 @@ This homepage contains an overview of the project that will be useful if you wan
 Please read the following in this order
 
 # Getting started
+
+### [Conventions](Conventions)
+
 ### [Organization](Organization)	 
 
 ### [Function Descriptions](Function-Descriptions)	
