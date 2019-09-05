@@ -1,18 +1,18 @@
 ## General purpose algorithms
 
-### ``` Smithoptimal ``` 
+#### ``` Smithoptimal ``` 
 
 This is the usual Smith Normal Form algorithm over Z (or more general Euclidean domains) that works via row and column elimination (there are other more sophisticated algorithms, some of them stochastic). MATLAB also has a default Smith Normal Form function, but it only works for square invertible matrices so it's completely useless for our purposes. ``` Smithoptimal ``` has been optimized for speed when it comes to random matrices and works by first finding a nonzero entry that's minimum in absolute value, bringing it to the start and using it to eliminate, as much as possible, the corresponding row and column. The algorithm iterates until we get a diagonal matrix.
 
-### ``` Smithoptimalhedgeall ``` 
+#### ``` Smithoptimalhedgeall ``` 
 
 Very similar to ```Smithoptimal```, the main difference being that it does not perform the initial step to search for minimum entries. So it starts with the first element, using it to eliminate its row and column as much as possible, and swapping if a smaller element presents itself. For random matrices it is considerably slower compared to ``` Smithoptimal ```, but for the matrices used in the C4 computation it comes out ahead. This is because those matrices are highly symmetric, so it's very likely that the starting element is the minimum one and we are saving time by not searching.
 
-### ``` Homology ```
+#### ``` Homology ```
 
 Computes the homology (kernel mod image) given two maps, the image of one contained in the kernel of the other. This is the usual algorithm based on the Smith normal form. ``` Homology``` also returns generators for the homology groups and a cell that we call ``` Smithvariables ``` which is used in the next function in this list.
 
-### ``` Homologyelement ```
+#### ``` Homologyelement ```
 
 Assume we are again given two maps, the image of one contained in the kernel K of the other, but now we are also given an element (or multiple elements) in the kernel K. Then ``` Homologyelement ``` writes this element in the basis provided by the generators computed by ``` Homology ```. This algorithm performs almost exactly the same calculations as ```Homology``` so to save on runtime, we also feed it the ``` Smithvariables ``` computed by homology. This way we can avoid recomputing the same Smith Normal Form.
 
@@ -48,8 +48,9 @@ Computes the box product of chains of free Mackey functors. It uses ```boxchange
 
 Assembles the left and right differentials of the box product to the total differential. Recall that the differential of the box product is d(x\otimes y)=dx\otimes y+(-1)^{|x|}x\otimes dy and we define the left and right differentials to be the first and second summands respectively.
 
+#### The three bases: If we have bases for modules A,B then the tensor product can be canonically given two different bases, that we call left and right convenient bases. But if A,B are the bottom levels of free Mackey functors then they have equivariant bases and so does the tensor product. It's imperative that we use these equivariant bases to transfer our differentials, and we refer to them as canonical. Now the left differential can easily be written in the left convenient basis (hence the name) while the right diff. is best written in the right convenient basis. 
+
+
 #### ```boxchangebasis```
 
-#### The math: If we have bases for modules A,B then the tensor product can be canonically given two different bases, that we call left and right convenient bases. But if A,B are the bottom levels of free Mackey functors then they have equivariant bases and so does the tensor product. It's imperative that we use these equivariant bases to transfer our differentials, and we refer to them as canonical.
-
-#### The function: Now the left differential can easily be written in the left convenient basis (hence the name) while the right diff. is best written in the right convenient basis. ```boxchangebasis``` produces change of bases matrices from these bases to the canonical one.
+#### The function: ```boxchangebasis``` produces change of bases matrices from these bases to the canonical one.
