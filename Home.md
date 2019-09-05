@@ -5,15 +5,15 @@ This homepage contains a more detailed overview of the project that will be usef
 # Overview
 ### [Organization](Organization)	 
 
- [Function Descriptions](Function Descriptions)	
+ [Function Descriptions](Function-Descriptions)	
 
-[Future Improvements](Future Improvements)	
+[Future Improvements](Future-Improvements)	
 
 # More advanced topics
 
-## [Data Types](Data Types)
+## [Data Types](Data-Types)
 
-## [Parallel Processing](Parallel Processing)
+## [Parallel Processing](Parallel-Processing)
 
 ## [Hashing] (Hashing)
 
