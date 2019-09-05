@@ -36,6 +36,10 @@ The first two functions transfer/restrict a generator one level higher/lower res
 
 ### More advanced algorithms that involve the box product of Mackey functors
 
+Before we start explaining the last few functions, we need to define the rank of a free Mackey functor. Any such functor is the sum of Z[C4]'s, Z[C2]'s and Z's; the rank is then an array of 4's, 2's and 1's that correspond to how many Z[C4]'s, Z[C2]'s and Z's we have. Example: Z[C4]+Z[C2]+Z[C4]+Z has rank [4,2,4,1]. This rank is necessary to transfer differentials of box products correctly.
+
+
+
 #### ```ranktransfer ```
 
 Transfers the "rank" of a free Mackey functor, one level higher. By rank we mean the rank as a Z module; for example Z[C4] has rank 4 and if we transfer from bottom to middle level we get 2 (Z[C2]). On the other hand, transferring 2 (Z[C2]) from bottom to middle also returns 2 (Z[C2]) so this is a slightly more sophisticated halving. The use of ```ranktransfer``` becomes necessary when we have box products of Mackey functors. For example Z[C4] box Z[C2] has rank 8 as a Z module, but we instead choose to 
