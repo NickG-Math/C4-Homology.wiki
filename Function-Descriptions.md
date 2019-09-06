@@ -10,21 +10,21 @@ This is the usual Smith Normal Form algorithm over Z (or more general Euclidean 
 
 #### ``` Smithoptimalhedgeall ``` 
 
-Very similar to ```Smithoptimal```, the main difference being that it does not perform the initial step to search for minimum entries. So it starts with the first element, using it to eliminate its row and column as much as possible, and swapping if a smaller element presents itself. For random matrices it is considerably slower compared to ``` Smithoptimal ```, but for the matrices used in the C4 computation it comes out ahead. This is because those matrices are highly symmetric, so it's very likely that the starting element is the minimum one and we are saving time by not searching.
+Very similar to ```Smithoptimal```, the main difference being that it does not perform the initial step and search for minimum entries. Instead it starts with the first element, using it to eliminate its row and column as much as possible, and swapping if a smaller element presents itself. For random matrices it is considerably slower compared to ``` Smithoptimal ```, but for the matrices used in the C4 computation it comes out ahead. This is because those matrices are highly symmetric, so it's very likely that the starting element is the minimum one and we are saving time by not searching.
 
 #### ``` Homology ```
 
-Computes the homology (kernel mod image) given two maps, the image of one contained in the kernel of the other. This is the usual algorithm based on the Smith normal form. ``` Homology``` also returns generators for the homology groups and a cell that we call ``` Smithvariables ``` which is used in the next function in this list.
+Computes the homology (kernel mod image) given two maps, the image of one contained in the kernel of the other. This is the usual algorithm based on the Smith normal form. ``` Homology``` also returns generators for the homology groups and a cell that we call ``` Smithvariables ``` which is used in  ``` Homologyelement ```.
 
 #### ``` Homologyelement ```
 
-Assume we are again given two maps, the image of one contained in the kernel K of the other, but now we are also given an element (or multiple elements) in the kernel K. Then ``` Homologyelement ``` writes this element as a linear combination of the generators computed by ``` Homology ```. This algorithm performs almost exactly the same calculations as ```Homology``` so to save on runtime, we also feed it the ``` Smithvariables ``` computed by homology. This way we can avoid recomputing the same Smith Normal Form.
+Assume we are again given two maps, the image of one contained in the kernel K of the other, but now we are also given an element in the kernel K. Then ``` Homologyelement ``` writes this element as a linear combination of the generators computed by ``` Homology ```. This algorithm performs almost exactly the same calculations as ```Homology``` so to save on runtime, we also feed it the ``` Smithvariables ``` computed by ```Homology```. This way we can avoid recomputing the same Smith Normal Form.
 
 #### ``` blkdiagopt ```
-Given a matrix A and a nonnegative integer n, creates a block diagonal matrix with n blocks, all of them A. A more convenient version of the built in ```blkdiag``` function that also has lower overhead.
+Given a matrix A and a nonnegative integer n, this creates a block diagonal matrix with n blocks, all of them equal to A. This is a more convenient and faster version of ```blkdiag``` function provided by MATLAB.
 
 #### ``` altmatrix ```
-Produces certain alternating matrices that appear in the Standard Chains of the C4 equivariant spheres. Not very important; it saves us writing some more code later on.
+Produces certain alternating matrices that appear in the Standard Chains of equivariant spheres. Not very important; it saves us writing some more code later on.
 
 ### Algorithms on free Mackey functors.
 
@@ -34,7 +34,7 @@ Transfers the differential between free Mackey functors from the bottom level to
 
 #### ``` transfergenerator ```,  ``` restrict ```, ``` action ```, ``` invres ```
 
-The first two functions transfer/restrict a homology generator one level higher/lower respectively. The third computes the Weyl group action on a generator. The fourth takes an element that we know is Res(a) and returns a (the restriction is injective on free Mackey functors). The first three are vectorized and optimized unlike the fourth (which is called so rarely that it doesn't matter).
+The first two functions transfer/restrict a homology generator one level higher/lower respectively. The third computes the Weyl group action on a generator. The fourth takes an element that we know is Res(a) and returns a (the restriction is injective on free Mackey functors). The fourth function could be improved (although it's called so rarely that it won't really matter).
 
 #### The rank of a free Mackey functor
 
@@ -54,7 +54,7 @@ Assembles the left and right differentials of the box product to the total diffe
 
 #### The three bases
 
-If we have bases for modules A,B then the tensor product can be canonically given two different bases, that we call left and right convenient bases. But if A,B are the bottom levels of free Mackey functors then they have equivariant bases and so does the tensor product. It's imperative that we use these equivariant bases to transfer our differentials, and we refer to them as canonical. The usage of the left and right convenient bases is that the left and right differential can most easily written in terms of them respectively (hence the designation as convenient).
+If we have bases for modules A,B then the tensor product can be canonically given two different bases, that we call left and right convenient bases. But if A,B are the bottom levels of free Mackey functors then they have equivariant bases and so does the tensor product. It's imperative that we use these equivariant bases to transfer our differentials, and we refer to them as the canonical bases. The reason we consider the left and write convenient bases is that the left and right differentials can most easily written in terms of them respectively (hence the designation as convenient).
 
 #### ```boxchangebasis```
 
@@ -63,9 +63,6 @@ Produces change of bases matrices from the left and right convenient bases to th
 #### ```changeofbasis```
 
 Given two bases, one of which is a permutation of the other, produces the change of basis matrix. Very simple code.
-
-
-
 
 ## Folder: C4 Specific
 
@@ -83,7 +80,7 @@ Reindexes the homology index k so that it is always between 0 and abs(n)+2*abs(m
 
 #### ``` C4Mackey``` 
 
-Computes the k homology of the (n,m) sphere as a Mackey functor. It runs ```Homology``` on the answer given by ```C4allChains```, and then runs ```transfergenerator```, ```restrict``` and ```action``` on the generators to get their transfers, restrictions and Weyl group actions as new elements; finally it uses ```Homologyelement``` to write said elements in terms of the generators.
+Computes the k homology of the (n,m) sphere as a Mackey functor. It first calls ```Homology``` on the answer given by ```C4allChains```, and then runs ```transfergenerator```, ```restrict``` and ```action``` on the generators to get their transfers, restrictions and Weyl group actions as new elements; finally it uses ```Homologyelement``` to write said elements in terms of the generators.
 
 #### ```C4mult``` 
 
@@ -94,7 +91,7 @@ Multiplies two generators given as [k,n,m] and [k',n',m'] and returns the result
 
 #### ```write_C4_Mackey_List``` 
 
-Writes the ```C4MackeyList``` variable in the C4_Mackey_List.mat file. This list provides our notation of a Mackey functor given its three levels, transfers, restrictions and Weyl group actions.
+Writes the ```C4MackeyList``` variable in the C4_Mackey_List.mat file. This list is a dictionary between our notation of a Mackey functor and its Lewis diagram (i.e. its three levels, transfers, restrictions and Weyl group actions).
 
 #### ```write_C4_Standard_Chains```
 
@@ -112,12 +109,12 @@ Takes an array and hashes it to a positive integer. This is used as index of the
 
 #### ```write_Data```
 
-Runs all the three write functions above.
+Runs all the three write functions.
 
 #### ```load_Data``` 
 
-Loads all the written variables into a single ```Data``` variable. This is used as an input for pretty much all our functions other than the general purpose algorithms.
+Loads all the written variables into a single ```Data``` variable. This is used as an input for almost all our functions other than the general purpose algorithms.
 
 ## Folder Test C4
 
-Should be self evident if you made it this far; see the readme file for more details.
+See the readme file for more details.
