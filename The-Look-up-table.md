@@ -24,7 +24,7 @@ Inverting ```g``` involves prime factorization, but we can actually sidestep thi
 
 ```Data(g(i),g(j))={M,N}```
 
-In this way, both writing and accessing data are very fast. There is one caveat: The integers produced by g can get very large very easily and the Data cell will be correspondingly large in dimensions. This is a huge problem for MATLAB as it does not allow ```sparse``` types for cells, so even though most of the cell ```Data``` has empty entries, it still consumes a lot of memory. So the idea is to have an intermediary ```sparse``` array
+In this way, both writing and accessing data are very fast. There is one caveat: The integers produced by g can get very large very easily and the Data cell will be correspondingly large in dimensions. This is a huge problem for MATLAB as it does not allow ```sparse``` types for cells, so even though most of the cell ```Data``` has empty entries, it still consumes a lot of memory. So the idea is to have an intermediary ```sparse``` array that itself serves as the lookup table for the inverse of g:
 
 ```primeToLinear(g(i))=i```
 
