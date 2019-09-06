@@ -1,0 +1,2 @@
+The ```boxchangebasis``` algorithm takes input two arrays of positive integers (ranks) and returns two matrices (change of basis matrices). To implement a lookup table for this function that can support arbitrarily long arrays (memory allowing) we need the following
+- An enumeration of all positive integer arrays i.e. a bijection Z<sub>>0</sub>
