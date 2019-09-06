@@ -22,12 +22,12 @@ The holy trinity!
 
 Since we don't use any fancy symbolic computations, this project could very well be written in any programming language that includes a BLAS (basic linear algebra subprograms) library. 
 
-MATLAB is one such example, but one that's particularly geared to numeric calculation with matrices. Its syntax is especially easy to use and can write short and elegant code with very few commands. This makes MATLAB an excellent prototyping device as the ideas above can quickly be turned into code and the specific approach can be then evaluated in both accuracy and speed. But mainly it's the language that I (the main contributor) is most familiar with. 
+MATLAB is one such example, but one that's particularly geared to numeric calculation with matrices. Its syntax is especially easy to use and write short and elegant code. This makes MATLAB an excellent prototyping device as the ideas of the previous paragraph can quickly be turned into code and our approach can then be evaluated in both accuracy and speed. But mainly it's the language that I (the main contributor) is most familiar with. 
 
 But there are a few caveats to using MATLAB:
 
-- It's not freely available to everyone
-- It's mostly geared to computation with floating points instead of integers (see the [Data Types](Data-Types) page on the Wiki)
+- It's not freely available to everyone.
+- It's mostly geared to computation with floating points instead of integers (see the [Data Types](Data-Types) page on the Wiki).
 - It uses a JIT (just-in-time) compiler so it will by design likely perform worse (in terms of runtime speed) than languages using AOT (ahead-of-time) compilers.
 
 Depending on the needs of the C8 case and beyond, this project might be ported to C++, but for now, it's just MATLAB.
@@ -36,4 +36,4 @@ Depending on the needs of the C8 case and beyond, this project might be ported t
 
 ### Indexing Problems
 
-We store our chain complexes in ```cell``` types. Cells are arrays that can store arbitrary data, including matrices or other cells. However they must always be indexed on *positive* integers. That means that we usually have to change the "math index" to to the "MATLAB index". For example, the first differential in a chain complex is usually d_0; this would be stored in ```D{1}``` of our cell ```D```. If the chain complex is also indexed on negative numbers then even more indexing changes. This is important to keep in mind when perusing the code. 
+We store our chain complexes in ```cell``` types. Cells are arrays that can store arbitrary data, including matrices or other cells. However they must always be indexed on *positive* integers. That means that we usually have to change the "math index" to to the "MATLAB index". For example, the first differential in a chain complex is usually d_0; this would be stored in ```D{1}``` of our cell ```D```. If the chain complex is also indexed on negative numbers then even more indexing changes are needed. This is an important point to keep in mind when perusing the code. 
