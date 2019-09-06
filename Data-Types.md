@@ -10,7 +10,7 @@ Currently with very few exceptions all our variables are doubles i.e. 64-bit flo
 
 ### Possible future implementation:
 
-Perhaps in the future if we port the project to C++ we can use optimized libraries like Eigen and integer matrices for better accuracy and without a huge performance penalty. 
+Perhaps in the future if we port the project to C++ we can use optimized libraries like Eigen and integer matrices for better accuracy and without incurring a performance penalty. 
 
 ##  Singles vs Doubles
 
