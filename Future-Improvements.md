@@ -7,7 +7,7 @@
 
 - Investigate sparse matrices more thoroughly.
 
-- Investigate GPU compute in more thoroughly.
+- Investigate GPU compute more thoroughly.
 
 ## Maybe never
 
