@@ -1,16 +1,21 @@
-The ```boxchangebasis``` algorithm takes input two arrays of positive integers (ranks) and returns two matrices (change of basis matrices). To implement a lookup table for this function  that can supports arrays of length L and maximum entry N we need a bijection f:{1,...,N<sup>L</sup>}&rarr; {1,...,N}<sup>L</sup>. This converts our "linear index" to the "array index" and vice-versa. 
+The ```boxchangebasis``` algorithm takes input two arrays of positive integers (ranks) and returns two matrices (change of basis matrices). To implement a lookup table for this function  that can supports arrays of length L and maximum entry N we need a bijection f:{1,...,N<sup>L</sup>}&rarr; {1,...,N}<sup>L</sup> with inverse g. The map f converts our "linear index" to the "array index" and g does the opposite. 
 
 So now, given two linear indices ```i,j```, we get the two corresponding arrays ```f(i),f(j)``` and from them the matrices ```M_i,M_j``` and save the data into a cell as 
 
 ```Data(i,j)={M_i,M_j}```
 
-To access the data, given two arrays A,B we just use
-```Data(f<sup>-1</sup>(A),f<sup>-1</sup>(B))```
+To access the data, given two arrays ```A,B``` we just use
 
+```Data(g(A),g(B))```
 
-But unless we have a good/fast way to recover ```i``` from ```A_i``` (i.e. the inverse of our bijection), accessing this data is very slow: each time we need to loop through ```Data``` until we find our two arrays and then we can get the matrices.
+Since computing the data is only done once, we can afford f to be slow. On the other hand, as this precomputed data is accessed constantly, g must operate very quickly. So we need to pick our bijection carefully.
 
-This becomes an even bigger problem if we want to use N and L that are not fixed but instead vary.
+For example, if we use a lexicographic ordering for our bijection, then given an array ```A```, to get ```g(A)``` we need to find where ```A``` is located in that ordering, which can be quite slow.  
+
+This ```g``` is called a perfect hashing function and there are various algorithms creating them. We have used our own extremely simple algorithm based on prime factorization: If ```primilist``` is the array of the first L primes then
+```g(A)=prod(primelist^.A)```
+In math terms, g raises the i-th prime to the i-th entry of A and then multiplies. For example, [1,2,3] corresponds to 2&*;3<sup>2</sup> 
+
 
 But there's another approach and that's through a perfect hashing function that is a bijection *starting* from arrays and landing in positive integers. Given such a function ```p``` we modify the previous approach as follows:
 
