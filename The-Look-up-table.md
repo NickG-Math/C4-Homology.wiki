@@ -2,9 +2,9 @@ The ```boxchangebasis``` algorithm takes input two arrays of positive integers (
 
 To implement a lookup table for this function that supports arrays of length L and maximum entry N we need a bijection f:{1,...,N<sup>L</sup>}&rarr; {1,...,N}<sup>L</sup> with inverse g. The map f converts our "linear index" to the "array index" and g does the opposite. 
 
-So now, given two linear indices ```i,j```, we get the two corresponding arrays ```f(i),f(j)``` and applying ```boxchangebasis``` returns the matrices ```M_i,M_j```. We can save the data into a cell as 
+So now, for any two linear indices ```i,j```, we get the two corresponding arrays ```f(i),f(j)```. Applying ```boxchangebasis``` returns two matrices ```M,N``` and we record this computation in a cell as
 
-```Data(i,j)={M_i,M_j}```
+```Data(i,j)={M,N}```
 
 To access the data, given two arrays ```A,B``` we just use
 
