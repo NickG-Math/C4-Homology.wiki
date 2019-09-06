@@ -10,7 +10,7 @@ This homepage contains links to the various pages of the wiki, in the suggested 
 
 ### [Function Descriptions](Function-Descriptions)	
 
-### [Hashing](Hashing)
+### [The Lookup Table](The-Lookup-Table)
 
 ### [Future Improvements](Future-Improvements)	
 
