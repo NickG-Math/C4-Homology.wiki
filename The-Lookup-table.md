@@ -36,4 +36,4 @@ To access we just run
 
 ```Data(primeToLinear(g(i)),primeToLinear(g(j)))```
 
-In the end this is quite fast, but there should be a less roundabout way of forming the lookup table. Let me know if you have any ideas.
+In the end this is quite fast, but there's bound to be a less roundabout way of forming the lookup table that's perhaps even faster. Let me know if you have any ideas.
