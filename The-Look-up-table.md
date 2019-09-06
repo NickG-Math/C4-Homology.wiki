@@ -18,7 +18,7 @@ This ```g``` is called a perfect hashing function and there are various algorith
 
 ```g(A)=prod(primelist^.A)```
 
-In math terms, g raises the i-th prime to the i-th entry of A and then multiplies. For example, [1,2,0] corresponds to 2&*;9=18.
+In math terms, g raises the i-th prime to the i-th entry of A and then multiplies. For example, [1,2,0] corresponds to 2&ast;9=18.
 
 
 But there's another approach and that's through a perfect hashing function that is a bijection *starting* from arrays and landing in positive integers. Given such a function ```p``` we modify the previous approach as follows:
