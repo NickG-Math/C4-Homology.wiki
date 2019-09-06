@@ -14,7 +14,7 @@ This homepage contains links to the various pages of the wiki, in the suggested 
 
 ### [Future Improvements](Future-Improvements)	
 
-# Optional topics
+# Extra topics
 
 ### [Data Types](Data-Types)
 
