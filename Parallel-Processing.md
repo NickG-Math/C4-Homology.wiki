@@ -13,7 +13,7 @@ I recommend that you change the preferences for the default cluster to match you
 Warning: Do not do this on mobile CPUs or otherwise cooling-constrained systems (eg Laptops).
 
 ### Assigning equal load.
-When computing the homology H<sub>k<\sub>(S<sup>n&sigma;+m&lambda;<\sup>)
+When computing the homology H<sub>k</sub>(S<sup>n&sigma;+m&lambda;</sup>)
 
 
 <img src="http://latex.codecogs.com/svg.latex?H_kS^{\pm n\sigma \pm m\lambda}" border="0"/> we could have an outer parfor loop iterating n, and inside have nested loops iterating m and k. The problem with this would be load imbalance: The worker doing the n=1 iteration would finish much sooner than the one doing the n=50 iteration, and then it would sit mostly idle. Thus it's important to assign the load equally to all workers. This can be done using the parfor options and our function that distributes the inputs to workers, ``` distribute_inputs_to_workers ```. This function works by assigning a weight to each (n,m), ordering all (n,m)'s in our range by weight and then forming 12 subsets of equal total weight (or close to that). Each worker handles just one subset of these (n,m)'s. The weight function that heuristically seems to be fastest is n+m^3, but I haven't done exhaustive testing here.
