@@ -1,2 +1,2 @@
-The ```boxchangebasis``` algorithm takes input two arrays of positive integers (ranks) and returns two matrices (change of basis matrices). To implement a lookup table for this function that can support arbitrarily long arrays (memory allowing) we need the following
-- An enumeration of all positive integer arrays i.e. a bijection Z<sub>>0</sub>
+The ```boxchangebasis``` algorithm takes input two arrays of positive integers (ranks) and returns two matrices (change of basis matrices). To implement a lookup table for this function that can supports arrays of length L and maximum entry N we need the following
+- An enumeration of all these arrays i.e. a bijection {0,...,N^L}&rarr {0,...,N} &times ... &times {0,...,N}. This converts our linear index to an array and is achievable using the ```ind2sub``` command (using finite subsets of course).
