@@ -20,4 +20,4 @@ This homepage contains links to the various pages of the wiki, in the suggested 
 
 ### [Parallel Processing](Parallel-Processing)
 
-### [Good Programming Practices]{Good-Programming-Practices)
+### [Good Programming Practices](Good-Programming-Practices)
