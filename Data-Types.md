@@ -2,7 +2,7 @@
 
 ### Current Implementation: 
 
-Currently with very few exceptions all our variables are doubles i.e. 64-bit floating points. This might be suprising since all matrices have integer entries so it would initially seem that int64 types are a better alternative, both for accuracy and speed. But there's a fundamental problem with using integers instead of floating points:
+Currently with very few exceptions all our variables are ```double``` types i.e. 64-bit floating points. This might be surprising since all matrices have integer entries so it would initially seem that ```int64``` types are a better alternative, both for accuracy and speed. But there's a fundamental problem with using integers instead of floating points:
 
 - MATLAB does not natively support multiplication of integer matrices. This not a limitation of MATLAB perse, but rather of the library used to perform these computations, the Intel MKL (Math Kernel Library). This closed source library includes highly optimized and multithreaded algorithms for basic operations on matrices of floating points and is widely used for industrial and scientific purposes. Integer matrices and exact linear algebra are not nearly that prevalent hence the MKL has not been updated to support operations on them.
 
@@ -14,24 +14,24 @@ Perhaps in the future if we port the project to C++ we can use optimized librari
 
 ##  Singles vs Doubles
 
-The matrices involved in our computations can have arbitrarily large entries in absolute value. Still, the maximum value of these matrices increases very slow with n,m; in the range 0-50 the maximum value was 256. So it would seem that we could instead use singles (32-bit floating points) instead of doubles; this would increase performance and for the reason above should not reduce accuracy. There are two reasons why we haven't done that:
+The matrices involved in our computations can have arbitrarily large entries in absolute value. Still, the maximum value of these matrices increases very slow with n,m; in the range 0-50 the maximum value was 256. So it would seem that we could get away with using ```single``` types (32-bit floating points) as opposed to doubles and get a decent performance boost. There are a few reasons why we haven't done that:
 
-1. MATLAB initializes all variables as doubles by default. So we have to explicitly ask it for singles (converting from doubles to singles after initialization incurs a performance cost). This is very easy but takes a bit more code.
+- MATLAB initializes all variables as doubles by default. So we have to explicitly ask it for singles (converting from doubles to singles after initialization incurs a performance cost). This is very easy but takes a bit more code.
 
-2. It's expected that when moving to C8 and beyond these maximum values are also increased. Therefore doubles might eventually be needed for accuracy, so we are essentially future-proofing.
+- It's expected that when moving to C8 and beyond these maximum values are also increased. Therefore doubles might eventually be needed for accuracy, so we are essentially future-proofing.
 
-3. Some of our general functions, like ``` Smithoptional ```, very much need the extra precision when handling *random* matrices. While the matrices used by the C4 algorithms are very far from random, we didn't want to compromise on the generality of our general functions
+- Some of our general functions, like ``` Smithoptional ```, very much need the extra precision when handling *random* matrices. While the matrices used by the C4 algorithms are very far from random, we didn't want to compromise on the applicability of our general functions.
 
 ## Sparse vs dense
 
-MATLAB supports sparse types, i.e. matrices where only the nonzero entries are recorded. This saves significantly on memory if our matrices have many zero entries, and potentially on some computations. We use them only for our lookup table table to save on memory (since by design of our hashing function it's extremely sparse for its size) but not for any calculations. Indeed, after timing them, ```Smithoptionalhedge``` is significantly slower with sparse matrices (and that's with using the matrices that come up in our calculations which can be 95% sparse). There are still two things I haven't tried:
+MATLAB supports ```sparse``` types, i.e. matrices where only the nonzero entries are recorded. This saves significantly on memory if the matrices have many zero entries, and potentially on some computations. We use ```sparse``` only for our lookup table table to save on memory (since by design our hashing function very large but extremely sparse matrices) but not for any calculations. Indeed, after timing them, ```Smithoptionalhedge``` is significantly slower with sparse matrices (and that's when the matrices that come up in our calculations which can be 95% sparse). There are still two things worth trying:
 
-1. Optimize the algorithms for sparse types.
-2. Use sparse matrices after the Smith normal form function. 
+- Optimize the algorithms for sparse types.
+- Use sparse matrices after the Smith normal form function. 
 
 ## Cells vs matrices of strings
 
-In MATLAB, matrices can only hold numeric types (eg double, int, logical) and character types (character, string) but not say, other matrices. But we need arrays of matrices for things like chain complexes, and there are two ways to achieve it:
+In MATLAB, matrices can only hold numeric types (eg ```double, int, logical```) and character types (```character, string```) but not say, other matrices. But we need arrays of matrices for things like chain complexes, and there are two ways to achieve it:
 
 1. The "official" way is to use cells. Cell arrays can hold arbitrary data types, but operations on them (such as searching, reshaping etc.) are unfortunately slower than numeric/character arrays. They also can't be vectorized for speed improvements.
 
