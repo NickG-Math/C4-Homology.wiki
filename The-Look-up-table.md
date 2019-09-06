@@ -10,21 +10,28 @@ To access the data, given two arrays ```A,B``` we just use
 
 ```Data(g(A),g(B))```
 
-Since computing the data is only done once, we can afford f to be slow. On the other hand, as this precomputed data is accessed constantly, g must be optimized for speed. So we need to pick our bijection carefully.
+Since computing the data is only done once, we can afford f to be a bit slow. On the other hand, as this precomputed data is accessed constantly, g must be optimized for speed. So we need to pick our bijection carefully.
 
 For example, if we use a lexicographic ordering for our bijection, then given an array ```A```, to get ```g(A)``` we need to find where ```A``` is located in that ordering, which can be quite slow.  
 
-This ```g``` is called a perfect hashing function and there are various algorithms creating them. We have used our own extremely simple algorithm based on prime factorization: If ```primelist``` is the array of the first L primes then
+This ```g``` is called a perfect hashing function and there are various algorithms creating them. We have used our own extremely simple algorithm based on the uniqueness of prime factorization: If ```primelist``` is the array of the first L primes then
 
 ```g(A)=prod(primelist^.A)```
 
 In math terms, g raises the i-th prime to the i-th entry of A and then multiplies. For example, [1,2,0] corresponds to 2&ast;9=18.
 
+Inverting ```g``` involves prime factorization, but we can actually sidestep this problem by saving our data as
 
-But there's another approach and that's through a perfect hashing function that is a bijection *starting* from arrays and landing in positive integers. Given such a function ```p``` we modify the previous approach as follows:
+```Data(g(i),g(j))={M,N}```
 
-Given ```i``` create a matrix ```IndexConvert(i)=p(A_i)```. Now given ```i,j``` get the two matrices ```M_i,M_j``` and save the data into a cell as 
+In this way, both writing and accessing data are very fast. There is one caveat: The integers produced by g can get very large very easily and the Data cell will be correspondingly large in dimensions. This is a huge problem for MATLAB as it does not allow ```sparse``` types for cells, so even though most of the cell ```Data``` has empty entries, it still consumes a lot of memory. So the idea is to have an intermediary ```sparse``` array
 
-```Data(IndexConvert(i),IndexConvert(j))={A_
+```primeToLinear(g(i))=i```
 
+and save our data as
 
+```Data(i,j)={M,N}```
+
+To access we just run
+
+```Data(primeToLinear(g(i)),primeToLinear(g(j)))```
