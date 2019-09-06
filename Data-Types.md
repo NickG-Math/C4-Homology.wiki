@@ -33,8 +33,8 @@ MATLAB supports ```sparse``` types, i.e. matrices where only the nonzero entries
 
 In MATLAB, matrices can only hold numeric types (eg ```double, int, logical```) and character types (```character, string```) but not say, other matrices. But we need arrays of matrices for things like chain complexes, and there are two ways to achieve it:
 
-1. The "official" way is to use cells. Cell arrays can hold arbitrary data types, but operations on them (such as searching, reshaping etc.) are unfortunately slower than numeric/character arrays. They also can't be vectorized for speed improvements.
+- The "officially supported" way is to use cells. Cell arrays can hold arbitrary data types, but operations on them (such as searching, reshaping etc.) are unfortunately slower than numeric/character arrays. They also can't be vectorized for speed improvements.
 
-2. The "hack" way is to convert our matrices to strings using the MATLAB function ```num2str```, store them in string arrays and convert them back to matrices using ```str2num```. These two conversions would incur performance penalties, potentially nullifying any speed increases from using matrices over cells.
+- The "unofficial hack" way is to convert our matrices to strings using the built-in function ```num2str```, store them in string arrays and convert them back to matrices using ```str2num```. These two conversions would incur performance penalties, potentially nullifying any speed increases from using matrices over cells.
 
-Ultimately, we have chosen to go with option 1 as that's the way MATLAB intends cells to be used. It's also more elegant.
+Ultimately, we have chosen to go with the first option as that's the way MATLAB intends cells to be used. It's also more elegant. It'd be interesting if the second option is faster.
