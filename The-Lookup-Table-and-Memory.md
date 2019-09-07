@@ -1,14 +1,21 @@
-We examine a few ways to reduce the memory taken up by the lookup table ```ChangeBasis```. We shall use the example of the lookup table with first array of length 1 and second array of length up to 50; then ```ChangeBasis``` is a cell of size
+We examine a few ways to store the lookup table ```ChangeBasis``` and the consequences in both memory and performance. 
+
+For memory, we use the example of the lookup table with first array of length 1 and second array of length up to 50; then ```ChangeBasis``` is a cell of size
 
 ```[2 1 50 4 4 4 4]```
 
-Using the default ```double``` types for the matrices, the memory taken is
+For speed, we run ```test_Sigma_Minus_Lambda_Mult``` for ranges ```rangeN1=rangeM1=7``` and ```rangeN2=rangeM2=5``` with the profiler on. 
+
+###Idea 0. 
+
+Use the default ```double``` type for storage. Then the memory taken is
 
 ```1120346672 Bytes```
 
-To determine the performance penalty, we run ```test_Sigma_Minus_Lambda_Mult``` for ranges ```rangeN1=rangeM1=7``` and ```rangeN2=rangeM2=5``` with the profiler on. The total time in this configuration is
+and the total time is
 
 ```46.708 s```
+
 
 ### Idea 1.
 
@@ -31,11 +38,11 @@ which is less than 1% decrease. So this idea is not useful (also the reshaping m
 
 ### Idea 2.
 
-#### Background
+#### Background:
 
 ```logical``` types take up 1 byte (not 1 bit !) while ```double``` types take up 8 bytes. So matrices that only have entries 0,1 are better stored as ```logical```.
 
-#### Implementation 
+#### Implementation:
 The logical ```ChangeBasis```  takes up
 
 ```140357942 Bytes```
@@ -65,8 +72,6 @@ so 15% faster! Quite surprising!
 
 
 ### Idea 4.
-
-#### Implementation: 
 
 Use sparse and logical. Then ```ChangeBasis``` then takes up
 
