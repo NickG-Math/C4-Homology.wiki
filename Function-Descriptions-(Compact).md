@@ -1,4 +1,4 @@
-We give compact descriptions of what every function in the repository does. See [Function Descriptions (Extended)](Function-Descriptions-(Extended)) for more technical descriptions including the I/O of every function.
+We give compact descriptions of what every function in the repository does. See the comments in the code of each function for more complete descriptions.
 
 ## Folder: General
 
