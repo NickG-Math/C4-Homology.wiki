@@ -46,11 +46,11 @@ The first transfers the rank one level higher, while the second computes the ran
 
 #### ```Box```
 
-Computes the box product of chains of free Mackey functors. It uses ```boxchangebasis``` and ```matrixmixer``` to achieve that.
+Computes the box product of chains of free Mackey functors on the bottom level. It uses ```boxchangebasis``` and ```matrixmixer``` to achieve that.
 
 #### ```matrixmixer```
 
-Assembles the left and right differentials of the box product to the total differential. Recall that the differential of the box product is d(x&otimes; y)=dx&otimes; y+(-1)<sup>|x|</sup>x&otimes; dy
+Recall that the differential of the tensor product is d(x&otimes; y)=dx&otimes; y+(-1)<sup>|x|</sup>x&otimes; dy. The "left differential" is dx&otimes; y and the "right differential" is (-1)<sup>|x|</sup>x&otimes; dy. The ```matrixmixer``` function assembles the left and right differentials into the (total) differential.
 
  and we define the left and right differentials to be the first and second summands respectively.
 
