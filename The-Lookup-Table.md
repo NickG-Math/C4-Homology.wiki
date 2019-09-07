@@ -6,18 +6,18 @@ So here's how it works: We have a function f that enumerates our arrays, taking 
 
 ```Data(i,j)={M,N}```
 
-To access the data, we would need to use the inverse f<sup>-1</sup> of f and call
-
-```Data(f<sup>-1</sup>(A),f<sup>-1</sup>(B))```
-
-but that's not very convenient (computing f<sup>-1</sup> may be slow). 
-
-Instead, we can we can consider the function g that takes an array and returns the first and last indices and its length. These parameters uniquely determine the arrays we are using. So we can store our data as
-
-```Data(g(f(i)),g(f(j))={M,N}```
-
-and access them as
+To access the data, we would need to use the inverse g=f<sup>-1</sup> of f and call
 
 ```Data(g(A),g(B))```
 
-This works extremely quickly as g does no computations. We can also afford the enumerating function f to be slow since it's only used once to set up the ```Data``` variable; after that we only need to access the values of ```Data```.
+but that's not very convenient (computing g=f<sup>-1</sup> may be slow). 
+
+Instead, we can we can consider the function h that takes an array and returns the first and last indices and its length. These parameters uniquely determine the arrays we are using i.e. h is an injection. So we can store our data as
+
+```Data(h(f(i)),h(f(j))={M,N}```
+
+and access them as
+
+```Data(h(A),h(B))```
+
+This works extremely quickly as h performs no computations. We can also afford the enumerating function f to be slow since it's only used once to set up the ```Data``` variable; after that we only need to access the values of ```Data```.
