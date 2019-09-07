@@ -22,6 +22,8 @@ This homepage contains links to the various pages of the wiki, in the recommende
 
 ### [Data Types](Data-Types)
 
+### [The Lookup Table and Memory](The Lookup Table and Memory)
+
 ### [Parallel Processing](Parallel-Processing)
 
 ### [Good Programming Practices](Good-Programming-Practices)
