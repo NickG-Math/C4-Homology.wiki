@@ -2,7 +2,7 @@ Welcome to the **C4-Homology Wiki**!
 
 This homepage contains links to the various pages of the wiki, in the recommended reading order (most of the "Function Descriptions (Compact) page" can be skipped if a lighter read is desired). This documentation should be very useful if you want to inspect the source code or contribute.
 
-# Non Technical
+# Getting started
 
 ### [Introduction](Introduction)
 
@@ -19,7 +19,7 @@ This homepage contains links to the various pages of the wiki, in the recommende
 ### [Parallel Processing](Parallel-Processing)	
 
 
-# For contributors
+# More In Depth
 
 ### [Conventions](Conventions)
 
