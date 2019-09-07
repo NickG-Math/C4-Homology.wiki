@@ -8,7 +8,7 @@ and taking up
 
 ```1120346672 Bytes```
 
-- Remove any empty entries from the 7dimensional cell ```ChangeBasis```. To do that we need to reshape to a 1d cell. In our example, the new cell has size
+#### Idea 1. Remove any empty entries from the 7dimensional cell ```ChangeBasis```. To do that we need to reshape to a 1d cell. In our example, the new cell has size
 
 ```[1 1488]```
 
