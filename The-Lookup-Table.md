@@ -21,3 +21,6 @@ and access them as
 ```Data(h(A),h(B))```
 
 This works extremely quickly as h performs no computations. We can also afford the enumerating function f to be slow since it's only used once to set up the ```Data``` variable; after that we only need to access the values of ```Data```.
+
+
+See [The Lookup Table and Memory](The-Lookup-Table-and-Memory) for some interesting consequences of using different data types to store the lookup table.
