@@ -111,7 +111,7 @@ Runs all the three write functions.
 
 #### ```load_Data``` 
 
-Loads all the written variables as fields of a single ```struct``` variable. This is used as an input for many of our functions (the ```Data``` variable).
+Loads all the written variables as fields of a single ```struct``` type variable. This is then fed as an input to many of our functions (the ```Data``` variable).
 
 ## Folder: Test C4
 
