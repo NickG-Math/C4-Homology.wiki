@@ -22,7 +22,7 @@ The holy trinity!
 
 Since we don't use any fancy symbolic computations, this project could very well be written in any programming language that includes a BLAS (basic linear algebra subprograms) library. 
 
-MATLAB is one such example, but one that's particularly geared to numeric calculation with matrices. Its syntax is especially easy to use and write short and elegant code. This makes MATLAB an excellent prototyping device as the ideas of the previous paragraph can quickly be turned into code and our approach can then be evaluated in both accuracy and speed. But mainly it's the language that I (the main contributor) is most familiar with. 
+MATLAB is one such example, but one that's particularly geared to numeric calculation with matrices. Its syntax is especially easy to use and write short and elegant code. This makes MATLAB an excellent prototyping device as the ideas of the previous paragraph can quickly be turned into code and our approach can then be evaluated in both accuracy and speed. But mainly it's the language that I (the main contributor) am most familiar with. 
 
 But there are a few caveats to using MATLAB:
 
