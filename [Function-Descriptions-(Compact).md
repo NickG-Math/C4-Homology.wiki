@@ -1,4 +1,4 @@
-We give brief description of what every function in the repository does.
+We give compact descriptions of what every function in the repository does.
 
 ## Folder: General
 
