@@ -24,7 +24,7 @@ The matrices involved in our computations can have arbitrarily large entries in 
 
 ## Sparse vs dense
 
-MATLAB supports ```sparse``` types, i.e. matrices where only the nonzero entries are recorded. This saves significantly on memory if the matrices have many zero entries, and potentially on some computations. We use ```sparse``` only for our lookup table table to save on memory (since by design our hashing function very large but extremely sparse matrices) but not for any calculations. Indeed, after timing them, ```Smithoptionalhedge``` is significantly slower with sparse matrices (and that's when the matrices that come up in our calculations which can be 95% sparse). There are still two things worth trying:
+MATLAB supports ```sparse``` types, i.e. matrices where only the nonzero entries are recorded. This saves significantly on memory if the matrices have many zero entries, and potentially on some computations. We do not currently use ```sparse``` matrices. Our own experiments have shown that ```Smithoptionalhedge``` is significantly slower with sparse matrices (and that's when the matrices that come up in our calculations which can be 95% sparse). There are still two things worth trying:
 
 - Optimize the algorithms for sparse types.
 - Use sparse matrices after the Smith normal form function. 
