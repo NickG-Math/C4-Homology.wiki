@@ -22,12 +22,12 @@ The matrices involved in our computations can have arbitrarily large entries in 
 
 - Some of our general functions, like ``` Smithoptional ```, very much need the extra precision when handling *random* matrices. While the matrices used by the C4 algorithms are very far from random, we didn't want to compromise on the applicability of our general functions.
 
-## Sparse vs dense
+## Sparse vs full
 
-MATLAB supports ```sparse``` types, i.e. matrices where only the nonzero entries are recorded. This saves significantly on memory if the matrices have many zero entries, and potentially on some computations. We currently only use ```sparse``` for our lookup table ```Data``` (see [The Lookup Table and Memory](The-Lookup-Table-and-Memory)). Our own experiments have shown that ```Smithoptionalhedgeall``` is significantly slower with sparse matrices (and that's when the matrices that come up in our calculations can be 95% sparse). There are still two things worth trying:
+MATLAB supports ```sparse``` types, i.e. matrices where only the nonzero entries are recorded. This saves significantly on memory if the matrices have many zero entries, and potentially on some computations. We currently only use ```sparse``` for our lookup table ```Data``` (see [The Lookup Table and Data Types](The-Lookup-Table-and-Data-Types)). Our own experiments have shown that ```Smithoptionalhedgeall``` is significantly slower with sparse matrices (and that's when the matrices that come up in our calculations can be 95% sparse). There are still two things worth trying:
 
 - Optimize the Smith algorithm for sparse types.
-- Use sparse matrices after the Smith normal form function.
+- Use sparse matrices outside the Smith normal form function.
 
 ## Cells vs matrices of strings
 
