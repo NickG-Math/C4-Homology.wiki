@@ -111,8 +111,8 @@ Runs all the three write functions.
 
 #### ```load_Data``` 
 
-Loads all the written variables into a single ```struct``` variable. This is used as an input for many of our functions.
+Loads all the written variables as fields of a single ```struct``` variable. This is used as an input for many of our functions (the ```Data``` variable).
 
-## Folder Test C4
+## Folder: Test C4
 
 See the Readme.md file and the [Parallel Processing](Parallel-Processing) page for  ```test_Parallel_Code``` and ```distribute_Inputs_To_Workers```
