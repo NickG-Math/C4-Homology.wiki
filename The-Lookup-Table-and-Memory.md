@@ -87,8 +87,8 @@ so again 15% faster.
 
 ### Note
 
-The additive structure uses the length=1 case exclusively, so there is really no problem using ```double``` for the Data here.
+The additive structure computation uses the length=1 case exclusively, and there is really no problem using ```double``` for the Data here. In fact that's desirable for speed (otherwise we incur a 6% slowdown in ```test_Sigma_Minus_Lambda``` and ```rangeN=rangeM=13``` 
 
 #### Conclusion
 
-It's best to use logical+sparse arrays for when our arrays have length>1. For length=1 (the only case used in the additive structure), we can just use doubles for no overhead (6% slowdown otherwise). This is the current implementation. 
+It's best to use logical+sparse arrays for when our arrays have length>1. For length=1 we can just use doubles for no overhead. This is the current implementation. 
