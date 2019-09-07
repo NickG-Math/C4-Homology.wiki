@@ -1,6 +1,6 @@
 Welcome to the **C4-Homology Wiki**! 
 
-This homepage contains links to the various pages of the wiki, in the recommended reading order (most of the "Function Descriptions (Compact) page" can be skipped if a lighter read is desired). This documentation should be especially useful if you want to inspect the source code or contribute.
+This homepage contains links to the various pages of the wiki, in the recommended reading order (most of the "Function Descriptions (Compact)" page can be skipped if a lighter read is desired). This documentation should be especially useful if you want to inspect the source code or contribute.
 
 # Getting started
 
@@ -14,7 +14,7 @@ This homepage contains links to the various pages of the wiki, in the recommende
 
 ### [Data Types](Data-Types)
 
-### [The Lookup Table and Memory](The-Lookup-Table-and-Memory)
+### [The Lookup Table and Data Types](The-Lookup-Table-and-Data-Types)
 
 ### [Parallel Processing](Parallel-Processing)	
 
