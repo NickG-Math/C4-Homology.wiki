@@ -6,7 +6,7 @@ and taking up
 
 ```1120346672 Bytes```
 
-To determine the performance penalty, we run ```test_Sigma_Minus_Lambda_Mult``` for ranges ```rangeN1=rangeM1=7``` and ```rangeN2=rangeM2=5``` with the profiler on. The default total time is
+To determine the performance penalty, we run ```test_Sigma_Minus_Lambda_Mult``` for ranges ```rangeN1=rangeM1=7``` and ```rangeN2=rangeM2=5``` with the profiler on. The total time is
 
 ```46.708 s```
 
@@ -47,3 +47,28 @@ which is about an 88% decrease (8 times less). But operating with logical matric
 
 so 5% slower.
 
+### Idea 3.
+
+#### Background: ```sparse``` matrices record only their nonzero values, so they can save a lot on memory depending on how dense the matrix is. 
+
+#### Implementation: The sparse ```ChangeBasis``` then takes up
+
+```8770448 Bytes```
+
+which is about a 99.2% decrease. Operating with sparse matrices can be slower or faster: The new total time is
+
+```39.685 s```
+
+so 15% faster! Quite surprising.
+
+
+### Idea 4.
+
+#### Implementation: Use sparse and logical. Then ```ChangeBasis``` then takes up
+
+```6320742 Bytes```
+
+which is about a 99.5% decrease. The total time is
+```39.323 s```
+
+so again 15% faster.
