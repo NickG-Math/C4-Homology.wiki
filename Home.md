@@ -8,7 +8,7 @@ This homepage contains links to the various pages of the wiki, in the recommende
 
 ### [Organization](Organization)	 
 
-### [Function Descriptions](Function-Descriptions)	
+### [Function Descriptions (Compact)](Function-Descriptions-Compact)	
 
 ### [The Lookup Table](The-Lookup-Table)
 
@@ -17,6 +17,8 @@ This homepage contains links to the various pages of the wiki, in the recommende
 # More topics
 
 ### [Conventions](Conventions)
+
+### [Function Descriptions (Extended)](Function-Descriptions-Extended)	
 
 ### [Data Types](Data-Types)
 
