@@ -2,11 +2,11 @@ We examine a few ways to reduce the memory taken up by the lookup table ```Chang
 
 ```[2 1 50 4 4 4 4]```
 
-and taking up 
+Using the default ```double``` types for the matrices, the memory taken is
 
 ```1120346672 Bytes```
 
-To determine the performance penalty, we run ```test_Sigma_Minus_Lambda_Mult``` for ranges ```rangeN1=rangeM1=7``` and ```rangeN2=rangeM2=5``` with the profiler on. The total time is
+To determine the performance penalty, we run ```test_Sigma_Minus_Lambda_Mult``` for ranges ```rangeN1=rangeM1=7``` and ```rangeN2=rangeM2=5``` with the profiler on. The total time in this configuration is
 
 ```46.708 s```
 
@@ -61,7 +61,7 @@ which is about a 99.2% decrease. Operating with sparse matrices can be slower or
 
 ```39.685 s```
 
-so 15% faster! Quite surprising.
+so 15% faster! Quite surprising!
 
 
 ### Idea 4.
@@ -76,3 +76,12 @@ which is about a 99.5% decrease. The total time is
 ```39.323 s```
 
 so again 15% faster.
+
+
+### Note
+
+The additive structure uses the length=1 case exclusively, so there is really no problem using ```double``` for the Data here.
+
+#### Conclusion
+
+It's best to use logical+sparse arrays for when our arrays have length>1. For length=1 (the only case used in the additive structure), we can just use doubles for no overhead (6% slowdown otherwise). This is the current implementation. 
