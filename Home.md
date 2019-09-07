@@ -4,7 +4,7 @@ This homepage contains links to the various pages of the wiki, in the recommende
 
 # Getting started
 
-### [Ideas and Conventions](Ideas-and-Conventions)
+### [Introduction](Introduction)
 
 ### [Organization](Organization)	 
 
@@ -14,7 +14,9 @@ This homepage contains links to the various pages of the wiki, in the recommende
 
 ### [Future Improvements](Future-Improvements)	
 
-# Extra topics
+# More topics
+
+### [Conventions](Conventions)
 
 ### [Data Types](Data-Types)
 
