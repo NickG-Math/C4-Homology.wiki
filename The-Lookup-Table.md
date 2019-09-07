@@ -2,7 +2,7 @@ The ```boxchangebasis``` algorithm takes input two arrays of positive integers (
 
 First we need to know what the input arrays look like. In general they are ordered arrays with entries 1,2,4 but creating a lookup table using all those arrays with length L would result in running out of memory for large enough L. Instead, we only care about the arrays that come up when computing the additive and multiplicative structure. The additive structure only needs length 1 arrays 1,2,4 so that's very easy to implement. The multiplicative structure needs arrays of arbitrary length but they all look like [?,4,....,4] or [4,...,4,?] where ?=1,2,4 (the reason for this is that when performing ```rankmult```, 4 always wins eg ```rankmult([2,2],4)=[4,4,4,4]```. So instead of storing ALL arrays with entries 1,2,4 and length L (3^L options) we only have to store the first and last entries (9 options). If we allow L to vary, we also have to store that.
 
-So here's how it works: We have a function f that enumerates our arrays, taking a linear index ```i``` to the i-th array. Given two linear indices ```i,j``` get the two corresponding arrays ```f(i),f(j)``` and apply ```boxchangebasis```. This returns two matrices ```M,N``` and we record this computation in a cell as
+So here's how it works: We have a function f that enumerates our arrays, taking a linear index ```i``` to the i-th array. Given two linear indices ```i,j``` get the two corresponding arrays ```f(i),f(j)``` and apply ```boxchangebasis```. This returns two matrices ```M,N``` and we record this computation in a variable ```Data``` as
 
 ```Data(i,j)={M,N}```
 
