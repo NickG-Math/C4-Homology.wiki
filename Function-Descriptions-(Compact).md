@@ -76,7 +76,7 @@ Produces the chains for any representation sphere. If n,m have the same signs it
 
 #### ``` C4kreindex``` 
 
-Reindexes the homology index k so that it is always between 0 and abs(n)+2*abs(m). Due to our indexing of chains always starting at 1, this is necessary so as to have the same index k no matter the sign of n,m. See [Indexing](Indexing).
+Reindexes the homology index k so that it is always between 0 and abs(n)+2*abs(m). Due to our indexing of chains always starting at 1, this is necessary so as to have the same index k no matter the sign of n,m. See [Conventions](Conventions).
 
 #### ``` C4Mackey``` 
 
