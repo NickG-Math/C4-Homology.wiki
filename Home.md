@@ -23,7 +23,7 @@ This homepage contains links to the various pages of the wiki, in the recommende
 
 ### [Conventions](Conventions)
 
-### [Function Descriptions (Extended)](Function-Descriptions-Extended)
+### [Function Descriptions (Extended)](Function-Descriptions-(Extended))
 
 ### [Future Improvements](Future-Improvements)	
 
