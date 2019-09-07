@@ -4,7 +4,7 @@
 This folder contains general purpose functions such as the Smith Normal Form, the homology of a complex and the box product of chains of Mackey functors. It also contains transfer and restriction functions that work with power 2 cyclic groups but can be easily modified to work with prime power cyclic groups. Eventually they will get general enough to include all cyclic groups.
 
 ### C4 Specific: 
-Contains the functions that (together with the general purpose ones) compute the C4 homology of a point. They can serve as a template for the more general C2^n case but a few more changes would be needed.
+Contains the functions that (together with the general purpose ones) compute the C4 homology of a point. They can serve as a template for the more general C2<sup>n</sup> case but a few more changes would be needed.
 
 ### C4 Data: 
 When using the functions in General or C4 specific, there are a few calculations that are constantly repeated. This folder contains functions that can perform these calculations once and save the results in .mat files. These results are then loaded into a single variable ```Data``` and then fed as input to many of the functions in the other two folders. ```Data``` also includes variables that are fixed, such as dictionary between Lewis diagrams and the names of Mackey functors that appear in our paper, so it is necessary to load this variable for our some of our functions to even work. There is another variable ```use_Data``` that can be set to ```0``` if we don't want to use any precomputed Data.
