@@ -2,10 +2,20 @@ A cell array takes up more memory than the data it stores. This extra memory spa
 
 With that in mind here are some ways to reduce the memory taken up by the lookup table ```ChangeBasis```. We shall use the example of arrays with length up to 50; then ```ChangeBasis``` is a cell of size
 
-```[2,1,50,4,4,4,4]```
+```[2 1 50 4 4 4 4]```
 
 and taking up 
 
 ```1120346672 Bytes```
 
-- Remove any empty entries from the 7dimensional cell ```ChangeBasis```. Eg for arrays of length 50, 
+- Remove any empty entries from the 7dimensional cell ```ChangeBasis```. To do that we need to reshape to a 1d cell. In our example, the new cell has size
+
+```[1 1488]```
+
+so we went from 25600 entries to just 1488, a 94% decrease. However in memory it takes up
+
+```1120153776 Bytes```
+
+which is less than 1% decrease. So this idea is not useful (also the reshaping means that we will need an extra function to translate our 7 indices to one linear index, so it will be much slower).
+
+
