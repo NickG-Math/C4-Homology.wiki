@@ -1,4 +1,4 @@
-We give compact descriptions of what every function in the repository does.
+We give compact descriptions of what every function in the repository does. See [Function Descriptions (Extended)](Function-Descriptions-(Extended)) for more technical descriptions including the I/O of every function.
 
 ## Folder: General
 
@@ -6,22 +6,22 @@ We give compact descriptions of what every function in the repository does.
 
 #### ``` Smithoptimal ``` 
 
-This is the usual Smith Normal Form algorithm over Z (or more general Euclidean domains) that works via row and column elimination (there are other more sophisticated algorithms, some of them stochastic). MATLAB also has a default Smith Normal Form function, but it only works for square invertible matrices so it's completely useless for our purposes. ``` Smithoptimal ``` has been optimized for speed when it comes to random matrices and works by first finding a nonzero entry that's minimum in absolute value, bringing it to the start and using it to eliminate, as much as possible, the corresponding row and column. The algorithm iterates until we get a diagonal matrix.
+This is the usual Smith Normal Form algorithm over Z (or more general Euclidean domains) that works via row and column elimination (there are some more sophisticated stochastic algorithms). MATLAB also includes a Smith Normal Form function, but it only works for square invertible matrices so it's completely useless for our purposes. ``` Smithoptimal ``` has been optimized for speed against random matrices. It works by first finding a nonzero entry that's minimum in absolute value, bringing it to the start and using it to eliminate, as much as possible, the corresponding row and column. The algorithm iterates until we get a diagonal matrix.
 
 #### ``` Smithoptimalhedgeall ``` 
 
-Very similar to ```Smithoptimal```, the main difference being that it does not perform the initial step and search for minimum entries. Instead it starts with the first element, using it to eliminate its row and column as much as possible, and swapping if a smaller element presents itself. For random matrices it is considerably slower compared to ``` Smithoptimal ```, but for the matrices used in the C4 computation it comes out ahead. This is because those matrices are highly symmetric, so it's very likely that the starting element is the minimum one and we are saving time by not searching.
+Very similar to ```Smithoptimal```, the main difference being that it does not perform the initial step and search for minimum entries. Instead it starts with the first element, using it to eliminate its row and column as much as possible, and swapping if a smaller element presents itself. For random matrices it is considerably slower than ``` Smithoptimal ```, but for the matrices used in the C4 computation it comes out ahead. This is because those matrices are highly symmetric, so it's very likely that the starting element (or an element near it) is the minimum one and we are saving time by not searching.
 
 #### ``` Homology ```
 
-Computes the homology (kernel mod image) given two maps, the image of one contained in the kernel of the other. This is the usual algorithm based on the Smith normal form. ``` Homology``` also returns generators for the homology groups and a cell that we call ``` Smithvariables ``` which is used in  ``` Homologyelement ```.
+Computes the homology groups Ker(f)/Im(g) and their generators. This is the usual algorithm based on the Smith normal form.
 
 #### ``` Homologyelement ```
 
-Assume we are again given two maps, the image of one contained in the kernel K of the other, but now we are also given an element in the kernel K. Then ``` Homologyelement ``` writes this element as a linear combination of the generators computed by ``` Homology ```. This algorithm performs almost exactly the same calculations as ```Homology``` so to save on runtime, we also feed it the ``` Smithvariables ``` computed by ```Homology```. This way we can avoid recomputing the same Smith Normal Form.
+Given an element in Ker(f),  ``` Homologyelement ``` writes it as a linear combination of the generators given by ```Homology```
 
 #### ``` blkdiagopt ```
-Given a matrix A and a nonnegative integer n, this creates a block diagonal matrix with n blocks, all of them equal to A. This is a more convenient and faster version of ```blkdiag``` function provided by MATLAB.
+Given a matrix A and a nonnegative integer n, ```blkdiagopt``` creates a block diagonal matrix with n blocks, all of them equal to A. This is a more convenient and faster version of ```blkdiag``` function provided by MATLAB.
 
 #### ``` altmatrix ```
 Produces certain alternating matrices that appear in the Standard Chains of equivariant spheres. Not very important; it saves us writing some more code later on.
@@ -30,11 +30,11 @@ Produces certain alternating matrices that appear in the Standard Chains of equi
 
 #### ``` transferdifferential ```
 
-Transfers the differential between free Mackey functors from the bottom level to a higher level. This is one of two functions I haven't followed the best programming practices of preallocation and vectorization. That's because the vectorized version involves precomputing certain ranges that actually makes the function run slower. Ultimately, the code for this function could probably improve.
+Transfers the differential between free Mackey functors from the bottom level to a higher level.
 
 #### ``` transfergenerator ```,  ``` restrict ```, ``` action ```, ``` invres ```
 
-The first two functions transfer/restrict a homology generator one level higher/lower respectively. The third computes the Weyl group action on a generator. The fourth takes an element that we know is Res(a) and returns a (the restriction is injective on free Mackey functors). The fourth function could be improved (although it's called so rarely that it won't really matter).
+The first two functions transfer/restrict a homology generator one level higher/lower respectively. The third computes the Weyl group action on a generator. The fourth takes an element that we know is Res(a) and returns a (the restriction is injective on free Mackey functors). 
 
 #### The rank of a free Mackey functor
 
@@ -42,7 +42,7 @@ Any level of a free Mackey functor is the sum of Z[C4]'s, Z[C2]'s and Z's; the r
 
 #### ```ranktransfer ```, ```rankmult```
 
-The first transfers the rank one level higher, while the second computes the rank of the box product of two free Mackey functors given their ranks.
+The first transfers the rank one level higher, while the second computes the rank of the box product of two free Mackey functors.
 
 #### ```Box```
 
@@ -50,7 +50,9 @@ Computes the box product of chains of free Mackey functors. It uses ```boxchange
 
 #### ```matrixmixer```
 
-Assembles the left and right differentials of the box product to the total differential. Recall that the differential of the box product is d(x\otimes y)=dx\otimes y+(-1)^{|x|}x\otimes dy and we define the left and right differentials to be the first and second summands respectively.
+Assembles the left and right differentials of the box product to the total differential. Recall that the differential of the box product is d(x&otimes; y)=dx&otimes; y+(-1)<sup>|x|</sup>x&otimes; dy
+
+ and we define the left and right differentials to be the first and second summands respectively.
 
 #### The three bases
 
