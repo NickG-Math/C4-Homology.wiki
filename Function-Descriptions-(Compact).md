@@ -24,9 +24,9 @@ Given an element in Ker(f),  ``` Homologyelement ``` writes it as a linear combi
 Given a matrix A and a positive integer n, ```blkdiagopt``` creates a block diagonal matrix with n blocks, all of them equal to A. This is a more convenient and faster version of ```blkdiag``` function provided by MATLAB.
 
 #### ``` altmatrix ```
-Produces certain alternating matrices that appear in the Standard Chains of our equivariant spheres. Not very important; it saves us writing a bit more code later on.
+Produces certain alternating matrices that appear in the Standard Chains of our equivariant spheres. Not very important; it saves us writing some bigger matrices once.
 
-### Algorithms on free Mackey functors.
+### Functions on free Mackey functors.
 
 #### ``` transferdifferential ```
 
