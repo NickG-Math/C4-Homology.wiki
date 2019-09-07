@@ -6,7 +6,7 @@ For memory, we use the example of the lookup table with first array of length 1 
 
 For speed, we run ```test_Sigma_Minus_Lambda_Mult``` for ranges ```rangeN1=rangeM1=7``` and ```rangeN2=rangeM2=5``` with the profiler on. 
 
-###Idea 0. 
+### Idea 0. 
 
 Use the default ```double``` type for storage. Then the memory taken is
 
@@ -15,6 +15,8 @@ Use the default ```double``` type for storage. Then the memory taken is
 and the total time is
 
 ```46.708 s```
+
+**All our memory and performance percentages will be against these numbers**
 
 
 ### Idea 1.
