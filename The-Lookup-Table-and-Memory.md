@@ -10,7 +10,7 @@ and taking up
 
 ### Idea 1.
 
-Remove any empty entries from the 7dimensional cell ```ChangeBasis```. To do that we need to reshape to a 1d cell. In our example, the new cell has size
+Remove any empty entries from ```ChangeBasis```. To do that we need to reshape it to a 1d cell. In our example, the new cell has size
 
 ```[1 1488]```
 
