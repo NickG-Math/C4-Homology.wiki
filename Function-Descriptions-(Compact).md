@@ -6,47 +6,47 @@ We give compact descriptions of what every function in the repository does. See 
 
 #### ``` Smithoptimal ``` 
 
-This is the usual Smith Normal Form algorithm over Z (or more general Euclidean domains) that works via row and column elimination (there are some more sophisticated stochastic algorithms). MATLAB also includes a Smith Normal Form function, but it only works for square invertible matrices so it's completely useless for our purposes. ``` Smithoptimal ``` has been optimized for speed against random matrices. It works by first finding a nonzero entry that's minimum in absolute value, bringing it to the start and using it to eliminate, as much as possible, the corresponding row and column. The algorithm iterates until we get a diagonal matrix.
+This is the usual Smith Normal Form algorithm over Z that works via row and column elimination. MATLAB also includes a Smith Normal Form function, but it only works for square invertible matrices so it's completely useless for our purposes. ``` Smithoptimal ``` has been optimized for speed against random matrices. It works by first finding a nonzero entry that's minimum in absolute value, bringing it to the start and using it to eliminate, as much as possible, the corresponding row and column. The algorithm iterates until we get a diagonal matrix.
 
 #### ``` Smithoptimalhedgeall ``` 
 
-Very similar to ```Smithoptimal```, the main difference being that it does not perform the initial step and search for minimum entries. Instead it starts with the first element, using it to eliminate its row and column as much as possible, and swapping if a smaller element presents itself. For random matrices it is considerably slower than ``` Smithoptimal ```, but for the matrices used in the C4 computation it comes out ahead. This is because those matrices are highly symmetric, so it's very likely that the starting element (or an element near it) is the minimum one and we are saving time by not searching.
+Very similar to ```Smithoptimal```, the difference being that it does not perform the initial step to search for minimum entries. Instead it starts with the first element, using it to eliminate its row and column as much as possible, and swapping if a smaller element presents itself. For random matrices it is considerably slower than ``` Smithoptimal ```, but for the matrices used in the C4 computation it comes out ahead. This is because those matrices are highly symmetric, so it's very likely that the starting element (or an element near it) is the minimum one and we are saving time by not searching.
 
 #### ``` Homology ```
 
-Computes the homology groups Ker(f)/Im(g) and their generators. This is the usual algorithm based on the Smith normal form.
+Given matrices f,g, this function computes the homology groups Ker(f)/Im(g) and their generators (in the basis f is written in). This uses the Smith normal form.
 
 #### ``` Homologyelement ```
 
-Given an element in Ker(f),  ``` Homologyelement ``` writes it as a linear combination of the generators given by ```Homology```
+Given an element in Ker(f),  ``` Homologyelement ``` writes it as a linear combination of the generators given by ```Homology```.
 
 #### ``` blkdiagopt ```
-Given a matrix A and a nonnegative integer n, ```blkdiagopt``` creates a block diagonal matrix with n blocks, all of them equal to A. This is a more convenient and faster version of ```blkdiag``` function provided by MATLAB.
+Given a matrix A and a positive integer n, ```blkdiagopt``` creates a block diagonal matrix with n blocks, all of them equal to A. This is a more convenient and faster version of ```blkdiag``` function provided by MATLAB.
 
 #### ``` altmatrix ```
-Produces certain alternating matrices that appear in the Standard Chains of equivariant spheres. Not very important; it saves us writing some more code later on.
+Produces certain alternating matrices that appear in the Standard Chains of our equivariant spheres. Not very important; it saves us writing a bit more code later on.
 
 ### Algorithms on free Mackey functors.
 
 #### ``` transferdifferential ```
 
-Transfers the differential between free Mackey functors from the bottom level to a higher level.
+Transfers the differential between free Mackey functors from the bottom level to a higher level. It's imperative that the differential is written with respect to equivariant bases and then the effect of transferring (taking fixed points) translates to summing certain columns and deleting certain rows in our matrix.
 
 #### ``` transfergenerator ```,  ``` restrict ```, ``` action ```, ``` invres ```
 
-The first two functions transfer/restrict a homology generator one level higher/lower respectively. The third computes the Weyl group action on a generator. The fourth takes an element that we know is Res(a) and returns a (the restriction is injective on free Mackey functors). 
+The first two functions transfer/restrict an element one level higher/lower respectively. The third computes the Weyl group action on a generator. The fourth takes an element that we know is Res(a) and returns a (restriction is injective on free Mackey functors). 
 
 #### The "rank" of a free Mackey functor
 
-Any level of a free Mackey functor is the sum of Z[C4]'s, Z[C2]'s and Z's; the rank is then an array of 4's, 2's and 1's that correspond to how many Z[C4]'s, Z[C2]'s and Z's we have. Example: Z[C4]+Z[C2]+Z[C4]+Z has bottom level rank [4,2,4,1]. This rank is necessary to transfer differentials of box products correctly.
+Any level of a free Mackey functor is the sum of Z[C4]'s, Z[C2]'s and Z's; the rank of that level is then an array of 4's, 2's and 1's that correspond to how many Z[C4]'s, Z[C2]'s and Z's we have. Example: Z[C4]+Z[C2]+Z[C4]+Z has rank [4,2,4,1]. This rank is used to transfer differentials of box products correctly.
 
 #### ```ranktransfer ```, ```rankmult```
 
-The first transfers the rank one level higher, while the second computes the rank of the box product of two free Mackey functors.
+The first transfers the rank one level higher, while the second computes the rank of the tensor product.
 
 #### ```Box```
 
-Computes the box product of chains of free Mackey functors on the bottom level. It uses ```boxchangebasis``` and ```matrixmixer``` to achieve that.
+Computes the box product of chains of free Mackey functors on the bottom level (so box=tensor). It uses ```boxchangebasis``` and ```matrixmixer``` to achieve that.
 
 #### ```matrixmixer```
 
@@ -54,7 +54,7 @@ Recall that the differential of the tensor product is d(x&otimes; y)=dx&otimes; 
 
 #### The three bases
 
-If we have bases for modules A,B then the tensor product can be canonically given two different bases, that we call left and right convenient bases. But if A,B are the bottom levels of free Mackey functors then they have equivariant bases and so does the tensor product. It's imperative that we use these equivariant bases to transfer our differentials, and we refer to them as the canonical bases. The reason we consider the left and write convenient bases is that the left and right differentials can most easily written in terms of them respectively (hence their designation as convenient).
+If we have bases for modules A,B then A&otimes;B can be canonically given two lexicographical bases, that we call left and right convenient bases. But if A,B are the bottom levels of free Mackey functors then they have equivariant bases and the tensor product also gets an equivariant basis, called the canonical one. The left and right convenient bases are used to write the left and right differentials in a simple manner (hence their designation as convenient). The canonical bases are used to transfer.
 
 #### ```boxchangebasis```
 
@@ -72,7 +72,7 @@ Produces the bottom level of the standard chains (and their ranks) for an (n,m) 
 
 #### ``` C4allChains``` 
 
-Produces the chains for any representation sphere. If n,m have the same signs it just calls ```C4Standard``` and otherwise it uses ```Box``` to box the chains given by ```C4Standard```. After that it transfers using ```transferdifferential``` to get all higher levels.
+Produces the chains for any (n,m) sphere. If n,m have the same signs it just calls ```C4Standard``` and otherwise it uses ```Box``` to box the chains given by ```C4Standard```. After that it transfers using ```transferdifferential``` to get all higher levels.
 
 #### ``` C4kreindex``` 
 
@@ -80,12 +80,11 @@ Reindexes the homology index k so that it is always between 0 and abs(n)+2*abs(m
 
 #### ``` C4Mackey``` 
 
-Computes the k homology of the (n,m) sphere as a Mackey functor. It first gets the chain complex from ```C4allChains``` and then applies ```Homology``` on it. After that, ```transfergenerator, restrict, action``` are applied on the generators and the results are compared with generators using ```Homologyelement```.
+Computes the k homology of the (n,m) sphere as a Mackey functor. It first gets the chain complex from ```C4allChains``` and then applies ```Homology``` on it. After that, ```transfergenerator, restrict, action``` are applied on the generators and the resulting elements are compared with the other generators using ```Homologyelement```.
 
 #### ```C4mult``` 
 
-Multiplies two generators and returns the result as a linear combination of the generators.
-
+Multiplies two generators and returns the result as a linear combination of the generators. The idea is to first restrict to the bottom level, then take the box product and finally use ```invres``` to cancel out the restriction.
 
 ## Folder: Data
 
@@ -95,7 +94,7 @@ Writes the ```C4MackeyList``` variable in the C4_Mackey_List.mat file. This list
 
 #### ```write_C4_Standard_Chains```
 
-Writes the ```rankStandard, ChainsStandard``` variables in the C4_Standard_Chains.mat file. This is just the output of ```C4standard``` and is used for quick reference, instead of precomputing everytime.
+Writes the ```rankStandard, ChainsStandard``` variables in the C4_Standard_Chains.mat file. This is just the output of ```C4standard``` and is used for quick reference.
 
 
 #### ```write_Look_Up```
@@ -104,7 +103,7 @@ Writes the ```ChangeBasis``` variable in the C4_Change_Basis.mat file. This is a
 
 #### ```RankConstructor```
 
-Enumerates the arrays in the lookup table (it's the function f in [The Lookup Table](The-Lookup-Table))
+Enumerates the arrays used in the lookup table (it's the function f in [The Lookup Table](The-Lookup-Table))
 
 #### ```write_Data```
 
@@ -112,7 +111,7 @@ Runs all the three write functions.
 
 #### ```load_Data``` 
 
-Loads all the written variables into a single ```Data``` variable. This is used as an input for almost all our functions other than the general purpose algorithms.
+Loads all the written variables into a single ```Data``` variable. This is used as an input for many of our functions.
 
 ## Folder Test C4
 
