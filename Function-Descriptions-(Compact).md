@@ -98,7 +98,7 @@ Writes the ```C4MackeyList``` variable in the C4_Mackey_List.mat file. This list
 Writes the ```rankStandard, ChainsStandard``` variables in the C4_Standard_Chains.mat file. This is just the output of ```C4standard``` and is used for quick reference, instead of precomputing everytime.
 
 
-#### ```write_C4_Change_Basis```
+#### ```write_Look_Up```
 
 Writes the ```ChangeBasis``` variable in the C4_Change_Basis.mat file. This is a lookup table of the change of basis matrices produced by ```boxchangebasis``` (see [The Lookup Table](The-Lookup-Table) for more details).
 
