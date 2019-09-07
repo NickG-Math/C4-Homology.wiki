@@ -18,6 +18,6 @@ so we went from 25600 entries to just 1488, a 94% decrease. However in memory it
 
 ```1120153776 Bytes```
 
-which is less than 1% decrease. So this idea is not useful (also the reshaping means that we will need an extra function to translate our 7 indices to one linear index, so it will be much slower).
+which is less than 1% decrease. So this idea is not useful (also the reshaping means that we will need an extra function to translate our 7 indices to one linear index, thus this approach will also be much slower).
 
 
