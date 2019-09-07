@@ -1,6 +1,4 @@
-A cell array takes up more memory than the data it stores. This extra memory space is allocated to one header (112 bytes) for every entry of the cell. 
-
-With that in mind here are some ways to reduce the memory taken up by the lookup table ```ChangeBasis```. We shall use the example of arrays with length up to 50; then ```ChangeBasis``` is a cell of size
+We examine a few ways to reduce the memory taken up by the lookup table ```ChangeBasis```. We shall use the example of the lookup table with first array of length 1 and second array of length up to 50; then ```ChangeBasis``` is a cell of size
 
 ```[2 1 50 4 4 4 4]```
 
@@ -8,9 +6,20 @@ and taking up
 
 ```1120346672 Bytes```
 
+To determine the performance penalty, we run ```test_Sigma_Minus_Lambda_Mult``` for ranges ```rangeN1=rangeM1=7``` and ```rangeN2=rangeM2=5``` with the profiler on. The default total time is
+
+```46.708 s```
+
 ### Idea 1.
 
-Remove any empty entries from ```ChangeBasis```. To do that we first need to reshape it to a 1d cell and then we can remove empty entries. In our example, the new cell has size
+
+#### Background
+
+A cell array takes up more memory than the data it stores. This extra memory space is allocated to one header (112 bytes) for every entry of the cell.
+
+#### Implementation 
+
+Reshape ```ChangeBasis``` to a 1d cell and remove empty entries. In our example, the new cell has size
 
 ```[1 1488]```
 
@@ -20,4 +29,21 @@ so we went from 25600 entries to just 1488, a 94% decrease. However in memory it
 
 which is less than 1% decrease. So this idea is not useful (also the reshaping means that we will need an extra function to translate our 7 indices to one linear index, thus this approach will also be much slower).
 
+### Idea 2.
+
+#### Background
+
+```logical``` types take up 1 byte (not 1 bit !) while ```double``` types take up 8 bytes. So matrices that only have entries 0,1 are better stored as ```logical```.
+
+#### Implementation 
+
+The logical ```ChangeBasis```  takes up
+
+```140357942 Bytes```
+
+which is about an 88% decrease (8 times less). But operating with logical matrices is slower: The new total time is
+
+```48.805 s```
+
+so 5% slower.
 
