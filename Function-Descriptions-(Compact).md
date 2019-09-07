@@ -102,6 +102,10 @@ Writes the ```rankStandard, ChainsStandard``` variables in the C4_Standard_Chain
 
 Writes the ```ChangeBasis``` variable in the C4_Change_Basis.mat file. This is a lookup table of the change of basis matrices produced by ```boxchangebasis``` (see [The Lookup Table](The-Lookup-Table) for more details).
 
+#### ```RankConstructor```
+
+Enumerates the arrays in the lookup table (it's the function f in [The Lookup Table](The-Lookup-Table))
+
 #### ```write_Data```
 
 Runs all the three write functions.
