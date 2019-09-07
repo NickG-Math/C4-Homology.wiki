@@ -36,7 +36,6 @@ which is less than 1% decrease. So this idea is not useful (also the reshaping m
 ```logical``` types take up 1 byte (not 1 bit !) while ```double``` types take up 8 bytes. So matrices that only have entries 0,1 are better stored as ```logical```.
 
 #### Implementation 
-
 The logical ```ChangeBasis```  takes up
 
 ```140357942 Bytes```
@@ -49,9 +48,12 @@ so 5% slower.
 
 ### Idea 3.
 
-#### Background: ```sparse``` matrices record only their nonzero values, so they can save a lot on memory depending on how dense the matrix is. 
+#### Background: 
+```sparse``` matrices record only their nonzero values, so they can save a lot on memory depending on how dense the matrix is. 
 
-#### Implementation: The sparse ```ChangeBasis``` then takes up
+#### Implementation: 
+
+The sparse ```ChangeBasis``` then takes up
 
 ```8770448 Bytes```
 
@@ -64,7 +66,9 @@ so 15% faster! Quite surprising.
 
 ### Idea 4.
 
-#### Implementation: Use sparse and logical. Then ```ChangeBasis``` then takes up
+#### Implementation: 
+
+Use sparse and logical. Then ```ChangeBasis``` then takes up
 
 ```6320742 Bytes```
 
