@@ -8,7 +8,7 @@ This homepage contains links to the various pages of the wiki, in roughly the re
 
 ### [Organization](Organization)
 
-### [Function Descriptions (Compact)](Function-Descriptions-(Compact))	
+### [Compact Function Descriptions](Compact-Function-Descriptions)	
 
 ### [The Lookup Table](The-Lookup-Table)
 
