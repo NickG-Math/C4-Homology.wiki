@@ -22,12 +22,10 @@ and the total time is
 ### Idea -1.
 
 
-#### Background
-
+#### Background:
 A cell array takes up more memory than the data it stores. This extra memory space is allocated to one header (112 bytes) for every entry of the cell. So we can save on memory by deleting the empty entries.
 
-#### Implementation 
-
+#### Implementation:
 Reshape ```ChangeBasis``` to a 1d cell and remove empty entries. In our example, the new cell has size
 
 ```[1 1488]```
