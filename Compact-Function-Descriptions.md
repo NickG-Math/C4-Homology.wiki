@@ -1,4 +1,6 @@
-We give compact descriptions of what every function in the repository does. See the comments in the code of each function for more complete descriptions.
+We give compact descriptions of what every function in the repository does. For more complete descriptions run
+```help FunctionName```
+where ```FunctionName``` is the name of the function. This prints out the starting comments in the code of each function.
 
 ## Folder: General
 
@@ -40,13 +42,13 @@ The first two functions transfer/restrict an element one level higher/lower resp
 
 Any level of a free Mackey functor is the sum of Z[C4]'s, Z[C2]'s and Z's; the rank of that level is then an array of 4's, 2's and 1's that correspond to how many Z[C4]'s, Z[C2]'s and Z's we have. Example: Z[C4]+Z[C2]+Z[C4]+Z has rank [4,2,4,1]. This rank is used to transfer differentials of box products correctly.
 
-#### ```ranktransfer ```, ```rankmult```
+#### ```ranktransfer ```, ```rankmult``` , ```rankBox```
 
-The first transfers the rank one level higher, while the second computes the rank of the tensor product.
+The first transfers the rank one level higher, the second computes the rank of the tensor product of two modules and the third does the same but for chain complexes.
 
-#### ```Box```
+#### ```BoxDiff```
 
-Computes the box product of chains of free Mackey functors on the bottom level (so box=tensor). It uses ```boxchangebasis``` and ```matrixmixer``` to achieve that.
+Computes our desired differential of the box product of chains of free Mackey functors on the bottom level (so box=tensor). It uses ```boxchangebasis``` and ```matrixmixer``` to achieve that.
 
 #### ```matrixmixer```
 
@@ -70,9 +72,9 @@ Given two bases, one of which is a permutation of the other, produces the change
 
 Produces the bottom level of the standard chains (and their ranks) for an (n,m) sphere where n,m have the same signs, based on the usual equivariant decomposition.
 
-#### ``` C4allChains``` 
+#### ``` C4Diff``` 
 
-Produces the chains for any (n,m) sphere. If n,m have the same signs it just calls ```C4Standard``` and otherwise it uses ```Box``` to box the chains given by ```C4Standard```. After that it transfers using ```transferdifferential``` to get all higher levels.
+Produces the bottom level of the chains for any (n,m) sphere. If n,m have the same signs it just calls ```C4Standard``` and otherwise it uses ```BoxDiff``` to box the chains given by ```C4Standard```. 
 
 #### ``` C4kreindex``` 
 
@@ -80,7 +82,7 @@ Reindexes the homology index k so that it is always between 0 and abs(n)+2*abs(m
 
 #### ``` C4Mackey``` 
 
-Computes the k homology of the (n,m) sphere as a Mackey functor. It first gets the chain complex from ```C4allChains``` and then applies ```Homology``` on it. After that, ```transfergenerator, restrict, action``` are applied on the generators and the resulting elements are compared with the other generators using ```Homologyelement```.
+Computes the k homology of the (n,m) sphere as a Mackey functor. It first gets the chain complex from ```C4Diff``` then transfers it to all higher levels and applies ```Homology``` levelwise. After that, ```transfergenerator, restrict, action``` are applied on the generators and the resulting elements are compared with the other generators using ```Homologyelement```.
 
 #### ```C4mult``` 
 
