@@ -4,7 +4,7 @@ In our experiments we use the example of the lookup table with first array of le
 
 ```[2 1 50 4 4 4 4]```
 
-To evaluate performance we run ```test_Sigma_Minus_Lambda_Mult``` for ranges ```rangeN1=rangeM1=7``` and ```rangeN2=rangeM2=5``` with the profiler on. 
+To evaluate performance we run ```test_Sigma_Minus_Lambda_Mult``` for ranges ```rangeN1=rangeN2=rangeM1=rangeN2=8``` with the profiler on. 
 
 ### Baseline. 
 
@@ -14,7 +14,7 @@ We use the default ```double``` type for storage. Then the memory taken is
 
 and the total time is
 
-```46.708 s```
+```81.604 s```
 
 **All our memory and performance percentages will be against these baseline numbers**
 
@@ -47,11 +47,11 @@ The logical ```ChangeBasis```  takes up
 
 ```140357942 Bytes```
 
-which is about an 88% decrease (8 times less). But operating with logical matrices is a bit slower: The new total time is
+which is about an 88% decrease (8 times less). The new total time is
 
-```48.805 s```
+```82.183 s```
 
-so 5% slower.
+so 0.3% slower (within the margin of error).
 
 ### Idea 2.
 
@@ -66,21 +66,21 @@ The sparse ```ChangeBasis``` takes up
 
 which is about a 99.2% decrease. The new total time is
 
-```39.685 s```
+```74.193 s```
 
-so 15% faster! Quite surprising!
+so 9.1% faster!
 
 
 ### Idea 3.
 
-Use sparse and logical. Then ```ChangeBasis``` then takes up
+Use sparse and logical. Then ```ChangeBasis``` takes up
 
 ```6320742 Bytes```
 
 which is about a 99.5% decrease. The total time is
-```39.323 s```
+```77.072 s```
 
-so again 15% faster (it's within the margin of error of Idea 2).
+so 5.6% faster (it's within the margin of error of Idea 2).
 
 
 ### Note
@@ -89,4 +89,4 @@ The additive structure computation uses the length=1 case exclusively, and there
 
 ### Conclusion
 
-It's best to use sparse logical matrices for when our arrays have length>1. For length=1 we can just use doubles and enjoy no overhead. This is the current implementation. 
+It's best to use sparse double matrices for when our arrays have length>1. For length=1 we can just use doubles and enjoy 0 overhead. This is the current implementation. 
