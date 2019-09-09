@@ -1,5 +1,7 @@
 We give compact descriptions of what every function in the repository does. For more complete descriptions run
+
 ```help FunctionName```
+
 where ```FunctionName``` is the name of the function. This prints out the starting comments in the code of each function.
 
 ## Folder: General
