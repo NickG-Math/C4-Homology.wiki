@@ -85,7 +85,7 @@ so 5.6% faster (it's within the margin of error of Idea 2).
 
 ### Note
 
-The additive structure computation uses the length=1 case exclusively, and there is really no problem using ```double``` for the Data here. In fact that's desirable for speed (otherwise we incur a 6% slowdown in ```test_Sigma_Minus_Lambda``` and ```rangeN=rangeM=13```). 
+The additive structure computation uses the length=1 case exclusively, and there is really no problem using ```double``` for the Data here. In fact that's desirable for speed. 
 
 ### Conclusion
 
