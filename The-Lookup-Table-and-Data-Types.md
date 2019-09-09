@@ -80,7 +80,7 @@ Use sparse and logical. Then ```ChangeBasis``` takes up
 which is about a 99.5% decrease. The total time is
 ```77.072 s```
 
-so 5.6% faster (it's within the margin of error of Idea 2).
+so 5.6% faster.
 
 
 ### Note
