@@ -35,7 +35,7 @@ Transfers the differential between free Mackey functors from the bottom level to
 
 #### ``` transfergenerator ```,  ``` restrict ```, ``` action ```, ``` invres ```
 
-The first two functions transfer/restrict an element one level higher/lower respectively. The third computes the Weyl group action on a generator. The fourth takes an element that we know is Res(a) and returns a (restriction is injective on free Mackey functors). 
+Given an element in some level of a free Mackey functor, the first two functions transfer/restrict it while the third computes the Weyl group action on it. If the element is Res(A) then ```invers``` returns A (restriction is injective on free Mackey functors). 
 
 #### The "rank" of a free Mackey functor
 
@@ -43,7 +43,7 @@ Any level of a free Mackey functor is the sum of Z[C4]'s, Z[C2]'s and Z's; the r
 
 #### ```ranktransfer ```, ```rankmult``` , ```rankBox```
 
-The first transfers the rank one level higher, the second computes the rank of the tensor product of two modules and the third does the same but for chain complexes.
+The first transfers the rank to higher levels, the second computes the rank of the tensor product of two modules and the third does the same but for chain complexes.
 
 #### ```BoxDiff```
 
