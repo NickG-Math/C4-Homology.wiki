@@ -8,7 +8,7 @@ We store chain complexes and the corresponding ranks in ```cell``` types. Cells 
 
 ## First Differential
 
-The first differential D{1}:C<sub>0</sub>->0 is always trivial so for convenience, we store it as an empty matrix (otherwise we would have to store it as a zero matrix of the correction dimension!). The first rank, rank{1}=rank(C<sub>0</sub>) is *not* 0 so we need to store it correctly. 
+The first differential D{1}:C<sub>0</sub>->0 is always trivial so for convenience, we store it as an empty matrix (otherwise we would have to store it as a zero matrix of the correction dimension!). The first rank, rank{1}=rank(C<sub>0</sub>) is *not* 0 so we can't store it as empty. 
 
 ## The complex 0->Z<sup>?</sup>->0
 
