@@ -27,9 +27,6 @@ Given an element in Ker(f),  ``` Homologyelement ``` writes it as a linear combi
 #### ``` blkdiagopt ```
 Given a matrix A and a positive integer n, ```blkdiagopt``` creates a block diagonal matrix with n blocks, all of them equal to A. This is a more convenient and faster version of ```blkdiag``` function provided by MATLAB.
 
-#### ``` altmatrix ```
-Produces certain alternating matrices that appear in the Standard Chains of our equivariant spheres. Not very important; it saves us writing some bigger matrices once.
-
 ### Functions on free Mackey functors.
 
 #### ``` transferdifferential ```
@@ -68,27 +65,35 @@ Produces change of bases matrices from the left and right convenient bases to th
 
 Given two bases, one of which is a permutation of the other, produces the change of basis matrix.
 
+#### ```Multiply```
+
+Given two chain complexes C,D of Mackey functors and generators GC,GD in the homology of C,D resp and in the same level, this function takes their product GC&ast;GD and writes it in terms of the generators in the homology of C&otimes;D. The idea is to first restrict to the bottom level, then take the box product and finally use ```invres``` to cancel out the restriction.
+
 ## Folder: C4 Specific
 
-#### ``` C4Standard ``` 
+#### ``` C4StandardDiff ``` 
 
-Produces the bottom level of the standard chains (and their ranks) for an (n,m) sphere where n,m have the same signs, based on the usual equivariant decomposition.
+Returns the i-th differential and -ith rank of the bottom level of the standard chains for an (n,m) sphere where n,m have the same signs. These standard chains are based on the usual equivariant decomposition.
 
 #### ``` C4Diff``` 
 
-Produces the bottom level of the chains for any (n,m) sphere. If n,m have the same signs it just calls ```C4Standard``` and otherwise it uses ```BoxDiff``` to box the chains given by ```C4Standard```. 
+Produces the bottom level of the chains for any (n,m) sphere. If n,m have the same signs it just calls ```C4StandardDiff``` and otherwise it uses ```BoxDiff``` to box the chains given by ```C4Standard```. 
+
+#### ``` C4Homology``` 
+
+Computes the homology and generators of an equivariant sphere at all levels. This is done by using ```transferdifferential``` on the answer given by ```C4Diff``` and then applying ```Homology```.
+
+#### ``` C4Mackey``` 
+
+Computes the k homology of the (n,m) sphere as a Mackey functor. It takes the generators given by ```C4Homology``` and applies ```transfergenerator, restrict, action``` on them; the resulting elements are then compared with the other generators using ```Homologyelement```. Finally using the ```Mackey_List``` (see below), every Mackey functor is assigned a ```Name```.
+
+#### ```C4mult``` 
+
+Multiplies two generators of the C4 homology and returns the result as a linear combination of the generators. It uses ```Multiply``` to do that.
 
 #### ``` C4kreindex``` 
 
 Reindexes the homology index k so that it is always between 0 and abs(n)+2*abs(m). Due to our indexing of chains always starting at 1, this is necessary so as to have the same index k no matter the sign of n,m. See [Conventions](Conventions).
-
-#### ``` C4Mackey``` 
-
-Computes the k homology of the (n,m) sphere as a Mackey functor. It first gets the chain complex from ```C4Diff``` then transfers it to all higher levels and applies ```Homology``` levelwise. After that, ```transfergenerator, restrict, action``` are applied on the generators and the resulting elements are compared with the other generators using ```Homologyelement```.
-
-#### ```C4mult``` 
-
-Multiplies two generators and returns the result as a linear combination of the generators. The idea is to first restrict to the bottom level, then take the box product and finally use ```invres``` to cancel out the restriction.
 
 ## Folder: Data
 
@@ -96,14 +101,13 @@ Multiplies two generators and returns the result as a linear combination of the 
 
 Writes the ```C4MackeyList``` variable in the C4_Mackey_List.mat file. This list is a dictionary between our notation of a Mackey functor and its Lewis diagram (i.e. its three levels, transfers, restrictions and Weyl group actions).
 
-#### ```write_C4_Standard_Chains```
-
-Writes the ```rankStandard, ChainsStandard``` variables in the C4_Standard_Chains.mat file. This is just the output of ```C4standard``` and is used for quick reference.
-
-
 #### ```write_Look_Up```
 
 Writes the ```ChangeBasis``` variable in the C4_Change_Basis.mat file. This is a lookup table of the change of basis matrices produced by ```boxchangebasis``` (see [The Lookup Table](The-Lookup-Table) for more details).
+
+#### ```write_Look_Up_Parallel```
+
+Does the same as ```write_Look_Up``` but now multithreaded (see the  [Parallel Processing](Parallel-Processing) page of the wiki)
 
 #### ```RankConstructor```
 
@@ -111,7 +115,7 @@ Enumerates the arrays used in the lookup table (it's the function f in [The Look
 
 #### ```write_Data```
 
-Runs all the three write functions.
+Runs all the write functions.
 
 #### ```load_Data``` 
 
