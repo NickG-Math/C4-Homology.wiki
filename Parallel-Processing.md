@@ -7,6 +7,9 @@ The parallel toolbox is installed as an add-on and can then be used by a turning
 
 The ``` test_Parallel ``` function for an example in the C4 computations (see below for the distributed inputs)
 
+There are [restrictions](https://www.mathworks.com/help/parallel-computing/troubleshoot-variables-in-parfor-loops.html) to how indexed variables in a parfor loop can be used. See ```write_Look_Up_Parallel``` for an example on how to circumvent them.
+
+
 ### Pool preferences
 I recommend that you change the preferences for the default cluster to match your CPU. In my case, the 8700K has 6 cores and 12 threads so I had the option of either use 6 workers, 2 threads each (with MATLAB handling the multithreading), or 12 workers, 1 thread each (with the processor handling the multithreading). It turns out the latter option is significantly faster, leading to constant 100% CPU utilization. The former could only do about ~80% CPU load.
 
