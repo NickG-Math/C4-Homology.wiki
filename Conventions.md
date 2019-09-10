@@ -10,9 +10,9 @@ We store chain complexes and the corresponding ranks in ```cell``` types. Cells 
 
 The first differential D{1}:C_0->0 is always trivial so for convenience, we store it as an empty matrix (otherwise we would have to store it as a zero matrix of the correction dimension!). The first rank, rank{1}=rank(C_0) is *not* 0 so we need to store it correctly. 
 
-## The complex 0->Z^?->0
+## The complex 0->Z<sup>?</sup>->0
 
-For this complex we could store both differentials as empty matrices, but then we would not be able to tell whether the middle group Z^? is actually a Z or 0 or Z^2 etc. So in this very specific case we store the first differential as ```D{1}=zeros(1,?)```
+For this complex we could store both differentials as empty matrices, but then we would not be able to tell whether the middle group Z<sup>?</sup> is actually a Z or 0 or Z<sup>2</sup> etc. So in this very specific case we store the first differential as ```D{1}=zeros(1,?)```
 
 ##  Last Differential+1
 
