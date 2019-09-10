@@ -8,13 +8,13 @@ where ```FunctionName``` is the name of the function. This prints out the starti
 
 ### General purpose algorithms
 
-#### ```Smithoptimal ``` 
+#### ```Smithoptimal``` 
 
-This is the usual Smith Normal Form algorithm over Z that works via row and column elimination. MATLAB also includes a Smith Normal Form function, but it only works for square invertible matrices so it's completely useless for our purposes. ```Smithoptimal ``` has been optimized for speed against random matrices. It works by first finding a nonzero entry that's minimum in absolute value, bringing it to the start and using it to eliminate, as much as possible, the corresponding row and column. The algorithm iterates until we get a diagonal matrix.
+This is the usual Smith Normal Form algorithm over Z that works via row and column elimination. MATLAB also includes a Smith Normal Form function, but it only works for square invertible matrices so it's completely useless for our purposes. ```Smithoptimal``` has been optimized for speed against random matrices. It works by first finding a nonzero entry that's minimum in absolute value, bringing it to the start and using it to eliminate, as much as possible, the corresponding row and column. The algorithm iterates until we get a diagonal matrix.
 
-#### ```Smithoptimalhedgeall ``` 
+#### ```Smithoptimalhedgeall``` 
 
-Very similar to ```Smithoptimal```, the difference being that it does not perform the initial step to search for minimum entries. Instead it starts with the first element, using it to eliminate its row and column as much as possible, and swapping if a smaller element presents itself. For random matrices it is considerably slower than ```Smithoptimal ```, but for the matrices used in the C4 computation it comes out ahead. This is because those matrices are highly symmetric, so it's very likely that the starting element (or an element near it) is the minimum one and we are saving time by not searching.
+Very similar to ```Smithoptimal```, the difference being that it does not perform the initial step to search for minimum entries. Instead it starts with the first element, using it to eliminate its row and column as much as possible, and swapping if a smaller element presents itself. For random matrices it is considerably slower than ```Smithoptimal```, but for the matrices used in the C4 computation it comes out ahead. This is because those matrices are highly symmetric, so it's very likely that the starting element (or an element near it) is the minimum one and we are saving time by not searching.
 
 #### ``` Homology ```
 
@@ -35,7 +35,7 @@ Transfers the differential between free Mackey functors from the bottom level to
 
 #### ``` transfergenerator ```,  ``` restrict ```, ``` action ```, ``` invres ```
 
-Given an element in some level of a free Mackey functor, the first two functions transfer/restrict it while the third computes the Weyl group action on it. If the element is Res(A) then ```invers``` returns A (restriction is injective on free Mackey functors). 
+Given an element in some level of a free Mackey functor, the first two functions transfer/restrict it while the third computes the Weyl group action on it. If the element is Res(A) then ```invers``` returns A (restriction is injective in free Mackey functors). 
 
 #### The "rank" of a free Mackey functor
 
