@@ -4,7 +4,7 @@ We only use chain complexes with decreasing differentials and nonnegative indice
 
 ## MATLAB Indexing
 
-We store chain complexes and the corresponding ranks in ```cell``` types. Cells are arrays that can store arbitrary data, including matrices or other cells. However just like matrices must always be indexed on *positive* integers. That means that we usually have to change the "math index" to to the "MATLAB index". For example, the first differential in a chain complex is usually d_0; this would be stored in ```D{1}``` of our cell ```D```. This is an important point to keep in mind when perusing the code. 
+We store chain complexes and the corresponding ranks in ```cell``` types. Cells are arrays that can store arbitrary data, including matrices or other cells. However just like matrices must always be indexed on *positive* integers. That means that we have to change the "math index" to to the "MATLAB index" by adding 1: the differential d<sub>i</sub> is stored in ```D{i+1}``` of our cell ```D```. 
 
 ## First Differential
 
