@@ -16,24 +16,24 @@ This is the usual Smith Normal Form algorithm over Z that works via row and colu
 
 Very similar to ```Smithoptimal```, the difference being that it does not perform the initial step to search for minimum entries. Instead it starts with the first element, using it to eliminate its row and column as much as possible, and swapping if a smaller element presents itself. For random matrices it is considerably slower than ```Smithoptimal```, but for the matrices used in the C4 computation it comes out ahead. This is because those matrices are highly symmetric, so it's very likely that the starting element (or an element near it) is the minimum one and we are saving time by not searching.
 
-#### ``` Homology ```
+#### ```Homology```
 
 Given matrices f,g, this function computes the homology groups Ker(f)/Im(g) and their generators (in the basis f is written in). This uses the Smith normal form.
 
-#### ``` Homologyelement ```
+#### ```Homologyelement```
 
 Given an element in Ker(f),  ``` Homologyelement ``` writes it as a linear combination of the generators given by ```Homology```.
 
-#### ``` blkdiagopt ```
+#### ```blkdiagopt```
 Given a matrix A and a positive integer n, ```blkdiagopt``` creates a block diagonal matrix with n blocks, all of them equal to A. This is a more convenient and faster version of ```blkdiag``` function provided by MATLAB.
 
 ### Functions on free Mackey functors.
 
-#### ``` transferdifferential ```
+#### ```transferdifferential```
 
 Transfers the differential between free Mackey functors from the bottom level to a higher level. It's imperative that the differential is written with respect to equivariant bases and then the effect of transferring (taking fixed points) translates to summing certain columns and deleting certain rows in our matrix.
 
-#### ``` transfergenerator ```,  ``` restrict ```, ``` action ```, ``` invres ```
+#### ```transfergenerator```,  ``` restrict```, ```action```, ```invres```
 
 Given an element in some level of a free Mackey functor, the first two functions transfer/restrict it while the third computes the Weyl group action on it. If the element is Res(A) then ```invers``` returns A (restriction is injective in free Mackey functors). 
 
@@ -41,7 +41,7 @@ Given an element in some level of a free Mackey functor, the first two functions
 
 Any level of a free Mackey functor is the sum of Z[C4]'s, Z[C2]'s and Z's; the rank of that level is then an array of 4's, 2's and 1's that correspond to how many Z[C4]'s, Z[C2]'s and Z's we have. Example: Z[C4]+Z[C2]+Z[C4]+Z has rank [4,2,4,1]. This rank is used to transfer differentials of box products correctly.
 
-#### ```ranktransfer ```, ```rankmult``` , ```rankBox```
+#### ```ranktransfer```, ```rankmult``` , ```rankBox```
 
 The first transfers the rank to higher levels, the second computes the rank of the tensor product of two modules and the third does the same but for chain complexes.
 
