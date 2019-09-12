@@ -2,7 +2,7 @@
 
 There are three fundamental ideas that make our code work:
 
-- Homology of chain complexes of free Z modules can be algorithmically computed by turning the differentials into matrices  are then diagonalizing them via a Smith Normal Form algorithm. 
+- Homology of chain complexes of free Z modules can be algorithmically computed by turning the differentials into matrices  and then diagonalizing them via a Smith Normal Form algorithm. 
 
 - Free Mackey functors are determined on their bottom level. The higher levels are obtained by taking fixed points, and this can be done algorithmically on our matrices as long as equivariant bases are used (this is an ordered basis in which elements in the same orbit are written consecutively).
 
