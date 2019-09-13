@@ -8,4 +8,4 @@ If you plan to contribute, always keep in mind the following practices (ordered 
 - Write functions, not scripts (OK scripts are fine in some cases).
 - ```cellfun, arrayfun``` are not vectorized and are sometimes slower than loops; use with caution.
 - Don't use global variables (it's OK to temporarily use them for quick debugging)
-- Careful when using overloaded functions like ```diag``` that operate differently on arrays vs matrices. They might have unintended effects in edge cases.
+- Careful when using functions like ```diag``` that operate differently on arrays vs matrices. They might have unintended effects in edge cases.
