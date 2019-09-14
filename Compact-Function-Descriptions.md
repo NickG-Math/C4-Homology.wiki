@@ -4,7 +4,7 @@ We give compact descriptions of what every function in the repository does. For 
 
 where ```FunctionName``` is the name of the function. This prints out the starting comments in the code of each function.
 
-There is also a function call tree in the file ```CallTree.png``` of the repository. This was created automatically using ```math2html``` and ```GraphViz```.
+There is also a function call tree [here](https://github.com/NickG-Math/C4-Homology/blob/master/CallTree.png). This was created automatically using ```math2html``` and ```GraphViz```.
  
 
 ## Folder: General
