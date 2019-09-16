@@ -6,7 +6,7 @@ So here's how it works: We have a function f that enumerates our arrays, taking 
 
 ```Data(i,j)={M,N}```
 
-To access the data, we would need to use the inverse g=f<sup>-1</sup> of f and then ```M,N``` are recovered by
+To access the data, we would need to use the inverse g=f<sup>-1</sup> of f and then given arrays ```A,B``` the corresponding ```M,N``` are recovered by
 
 ```Data(g(A),g(B))```
 
