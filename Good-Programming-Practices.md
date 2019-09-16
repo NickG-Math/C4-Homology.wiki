@@ -5,7 +5,9 @@ If you plan to contribute, always keep in mind the following practices (ordered 
 - Leave comments explaining what the code does.
 - Avoid loops and instead vectorize code.
 - Use ```bsxfun``` for more advanced vectorization.
-- Write functions, not scripts (OK scripts are fine in some cases).
+- Write functions, not scripts (OK scripts are fine for quick checking/debugging).
 - ```cellfun, arrayfun``` are not vectorized and are sometimes slower than loops; use with caution.
-- Don't use global variables (it's OK to temporarily use them for quick debugging)
+- Don't use global variables (it's OK to temporarily use them to gather data for speed experiments)
 - Careful when using functions like ```diag``` that operate differently on arrays vs matrices. They might have unintended effects in edge cases.
+- Debug extensively using breakpoints. Use the function call stack to debug the callers of the function throwing an error.
+- Exception handling incurs speed penalties. It's best to handle errors using if statements.
