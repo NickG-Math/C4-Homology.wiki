@@ -4,7 +4,7 @@ We give compact descriptions of what every function in the repository does. For 
 
 where ```FunctionName``` is the name of the function. This prints out the starting comments in the code of each function.
 
-There is also a function call graph [here](Function Call Graph.jpeg). This was created using ```GraphViz```.
+There is also a function call graph [here](https://github.com/NickG-Math/C4-Homology/blob/master/Function%20Call%20Graph.jpeg). This was created using ```GraphViz```.
  
 
 ## Folder: General
