@@ -5,8 +5,6 @@ Performance can be increased significantly using the Parallel toolbox provided b
 
 The parallel toolbox is installed as an add-on and can then be used by a turning a ``` for ``` loop into a ``` parfor ``` loop. There are limitations to parfor loops; eg they can't be nested, and there is a performance penalty when starting one (so ideally we want to have the outmost loop being a parfor one). The parfor loop works by assigning different iterations to the worker CPUs so it's extremely important to ensure our iterations are independent; otherwise a worker could request a variable only available to another worker.
 
-The ``` test_Parallel ``` function for an example in the C4 computations (see below for the distributed inputs)
-
 There are [restrictions](https://www.mathworks.com/help/parallel-computing/troubleshoot-variables-in-parfor-loops.html) to how indexed variables in a parfor loop can be used. See ```write_Look_Up_Parallel``` for an example on how to circumvent them.
 
 
