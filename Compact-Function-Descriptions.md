@@ -4,7 +4,9 @@ We give compact descriptions of what every function in the repository does. For 
 
 where ```FunctionName``` is the name of the function. This prints out the starting comments in the code of each function.
 
-There is also a function call graph [here](https://github.com/NickG-Math/C4-Homology/blob/master/Function%20Call%20Graph.jpeg). This was created using ```GraphViz```.
+There is also a function call graph [here](https://raw.githubusercontent.com/NickG-Math/C4-Homology/master/Function%20Call%20Graph.jpeg). The arrows denote function calls and the boxes enclose our "main" functions. The dotted arrows denote implicit dependencies, i.e. the function at the start of the arrow usually needs the precomputed result of the one at the end of the arrow (although does not explicitly call it).
+
+The graph was created using ```GraphViz```.
  
 
 ## Folder: General
