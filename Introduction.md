@@ -26,7 +26,7 @@ MATLAB is one such example, but one that's particularly geared to numeric comput
 
 But there are a few caveats that come with using MATLAB:
 
-- It's not freely available to everyone.
+- It's proprietary software of MathWorks.
 - It's mostly geared to computation with floating points instead of integers (see [Data Types](Data-Types)).
 - It uses a JIT (just-in-time) compiler so by design it's likely to perform slower than languages using AOT (ahead-of-time) compilers.
 
