@@ -24,7 +24,7 @@ The matrices involved in our computations can have arbitrarily large entries in 
 
 ## Sparse vs full
 
-MATLAB supports ```sparse``` types, i.e. matrices where only the nonzero entries are recorded. This saves significantly on memory if the matrices have many zero entries, and potentially on some computations. We currently only use ```sparse``` for our lookup table ```Data``` (see [The Lookup Table and Data Types](The-Lookup-Table-and-Data-Types)). Our own experiments have shown that ```smithoptimalhedgeall``` is significantly slower with sparse matrices (and that's when the matrices that come up in our calculations can be 95% sparse). There are still two things worth trying:
+MATLAB supports ```sparse``` types, i.e. matrices where only the nonzero entries are recorded. This saves significantly on memory if the matrices have many zero entries, and potentially on some computations. We don't currently use ```sparse``` anywhere as our own experiments have shown that ```smithoptimalhedgeall``` is significantly slower with sparse matrices (and that's when the matrices that come up in our calculations can be 95% sparse). There are still two things worth trying:
 
 - Optimize the Smith algorithm for sparse types.
 - Use sparse matrices outside the Smith normal form function.
