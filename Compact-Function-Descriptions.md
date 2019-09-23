@@ -148,15 +148,15 @@ Manages the recursion by deciding whether to try and factorize numerators or den
 
 Factorizes "numerators" in the sense that given an element x it tries to write it as y*z for y,z products of the ```MoreIrreducibles``` (eg. the Euler+orientation classes, w3,x11 and s3). It recurses within itself until it finds a factorization or no such factorization is possible in the range of the table. In the second case, it calls ```FactorizationHub``` to assign ```FactorizeDen``` the job.
 
-####```FactorizeDen```
+#### ```FactorizeDen```
 
 Factorizes "denominators" in the sense that given an element x it tries to write it as y/z for y,z products of the ```MoreIrreducibles```. Its behavior is similar to ```FactorizeNum```.
 
-####```sortedDistance```
+#### ```sortedDistance```
 
 Used to optimize the recursions ```FactorizeNum``` and ```FactorizeDen``` by computing the distances to the Basic Irreducibles and sorting them. In this way, ```FactorizeNum``` and ```FactorizeDen``` can hopefully complete their recursion quicker
 
-####```ExpressionParser```
+#### ```ExpressionParser```
 
 Writes down the answer provided by ```Factorization``` in a more user friendly way, using names such as ```asigma``` etc.
 
