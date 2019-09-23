@@ -64,11 +64,11 @@ If we have bases for modules A,B then A&otimes;B can be canonically given two le
 
 #### ```boxchangebasis```
 
-Produces change of bases matrices from the left and right convenient bases to the canonical one, given the ranks of the Mackey functors being tensored. To do that it uses the ```changeofbasis``` function.
+Produces the permutations that define the change of bases matrices from the left and right convenient bases to the canonical one, given the ranks of the Mackey functors being tensored. To do that it uses the ```changeofbasis``` function.
 
 #### ```changeofbasis```
 
-Given two bases, one of which is a permutation of the other, produces the change of basis matrix.
+Given two bases, one of which is a permutation of the other, produces that permutation.
 
 #### ```Multiply```
 
@@ -100,6 +100,14 @@ Multiplies two generators of the C4 homology and returns the result as a linear 
 
 Reindexes the homology index k so that it is always between 0 and abs(n)+2*abs(m). Due to our indexing of chains always starting at 1, this is necessary so as to have the same index k no matter the sign of n,m. See [Conventions](Conventions).
 
+#### ```C4NonZeroHomology```
+
+Stores the C4 homology that is not zero, to be used in the formation of the multiplication table
+
+#### ```C4MultTable```
+
+Creates a multiplication table of all generators multiplied by any subset of them (the Euler+Orientation classes for example).
+
 ## Folder: Data
 
 #### ```write_C4_Mackey_List``` 
@@ -126,6 +134,32 @@ Runs all the write functions.
 
 Loads all the written variables as fields of a single ```struct``` type variable. This is then fed as an input to many of our functions (the ```Data``` variable).
 
+## Folder: Factorization
+
+#### ```Factorization```
+
+Factorizes any given generator given the multiplication table. To do that it uses a recursion ```FactorizationHub```
+
+#### ```FactorizationHub```
+
+Manages the recursion by deciding whether to try and factorize numerators or denominators, calling the ```FactorizeNum``` and ```FactorizeDen``` respectively.
+
+#### ```FactorizeNum```
+
+Factorizes "numerators" in the sense that given an element x it tries to write it as y*z for y,z products of the ```MoreIrreducibles``` (eg. the Euler+orientation classes, w3,x11 and s3). It recurses within itself until it finds a factorization or no such factorization is possible in the range of the table. In the second case, it calls ```FactorizationHub``` to assign ```FactorizeDen``` the job.
+
+####```FactorizeDen```
+
+Factorizes "denominators" in the sense that given an element x it tries to write it as y/z for y,z products of the ```MoreIrreducibles```. Its behavior is similar to ```FactorizeNum```.
+
+####```sortedDistance```
+
+Used to optimize the recursions ```FactorizeNum``` and ```FactorizeDen``` by computing the distances to the Basic Irreducibles and sorting them. In this way, ```FactorizeNum``` and ```FactorizeDen``` can hopefully complete their recursion quicker
+
+####```ExpressionParser```
+
+Writes down the answer provided by ```Factorization``` in a more user friendly way, using names such as ```asigma``` etc.
+
 ## Folder: Test C4
 
-See the Readme.md file and the [Parallel Processing](Parallel-Processing) page for  ```test_Parallel_Code``` and ```distribute_Inputs_To_Workers```
+The two "answer" functions contain the the Green functor structure from our paper. The test functions then compute the answer independently using the functions of the other folders and compare it to the one from our papers, throwing out errors if there is a discrepancy. 
