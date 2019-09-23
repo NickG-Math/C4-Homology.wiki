@@ -14,8 +14,6 @@ This homepage contains links to the various pages of the wiki, in roughly the re
 
 ### [Data Types](Data-Types)
 
-### [The Lookup Table and Data Types](The-Lookup-Table-and-Data-Types)
-
 ### [Parallel Processing](Parallel-Processing)	
 
 ### [Conventions](Conventions)
