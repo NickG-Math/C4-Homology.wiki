@@ -11,8 +11,6 @@ There are [restrictions](https://www.mathworks.com/help/parallel-computing/troub
 ### Pool preferences
 I recommend that you change the preferences for the default cluster to match your CPU. In my case, the 8700K has 6 cores and 12 threads so I had the option of either use 6 workers, 2 threads each (with MATLAB handling the multithreading), or 12 workers, 1 thread each (with the processor handling the multithreading). It turns out the latter option is significantly faster, leading to constant 100% CPU utilization. The former could only do about ~80% CPU load.
 
-Warning: Do not do this on mobile CPUs or cooling-constrained systems (eg Laptops).
-
 ### Assigning equal load.
 When computing the homology H<sub>k</sub>(S<sup>n&sigma;+m&lambda;</sup>) we can have an outer parfor loop iterating on n, and inside that have nested loops iterating on m and k. The problem with this implementation would be load imbalance: The worker doing the n=1 iteration would finish much sooner than the one doing the n=50 iteration, and then it would sit mostly idle. Thus it's important to assign the load equally to all workers. This can be done using the parfor options and our function that distributes the inputs to workers, ``` distribute_inputs_to_workers ```. This function works by assigning a weight to each (n,m), ordering all (n,m)'s in our range by weight and then forming 12 subsets of equal total weight (or close to that). Each worker handles just one subset of these (n,m)'s. The weight function that heuristically seems to be fastest is n+m^3, but I haven't done exhaustive testing here.
  
